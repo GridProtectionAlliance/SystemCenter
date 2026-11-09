@@ -27,6 +27,12 @@ export namespace Format {
 
 export namespace SCUrl {
 
+export namespace TimeFormatting {
+
+}
+
+export namespace SystemCenterURL {
+
     // Monitors and Assets
     export const Meters = "Meters"
     export const Meter = "Meter"
@@ -62,6 +68,11 @@ export namespace SCUrl {
     export const MATLABAnalytic = "MATLABAnalytic"
 
     export const DatabaseCleanup = "DBCleanup"
+
+    export const MATLABAnalyticByPage = "index.cshtml?name=MATLABAnalytics";
+    export const MATLABAnalyticDetails = "index.cshtml?name=MATLABAnalytic";
+
+    export const DatabaseCleanup = "index.cshtml?name=DBCleanup";
 
     // External Links
     export const RemoteXDAInstances = "RemoteXDAInstanceMain"
@@ -120,6 +131,8 @@ export namespace SCUrl {
     export const UserGroups = "Groups"
     export const UserGroup = "Group"    
 
+    export const UserGroupByPage = "index.cshtml?name=Groups";
+    export const UserGroupDetails = "index.cshtml?name=Group";
 }
 
 export const Base = "index.cshtml?name=";
