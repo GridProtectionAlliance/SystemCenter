@@ -1,5 +1,5 @@
 //******************************************************************************************************
-//  RoleRestrictionTooltip.tsx - Gbtc
+//  EditionRestrictionTooltip.tsx - Gbtc
 //
 //  Copyright © 2025, Grid Protection Alliance.  All Rights Reserved.
 //
@@ -21,33 +21,53 @@
 //
 //******************************************************************************************************
 
-import { Application } from '@gpa-gemstone/application-typings';
 import { ToolTip } from '@gpa-gemstone/react-forms';
 import * as React from 'react';
-import { useAppSelector } from '../../hooks';
-import { SelectRoles } from '../../Store/UserSettings';
+import { useAppDispatch, useAppSelector } from '../../../hooks';
+import { ConfigSlice } from '../../../Store/Store';
 
 interface IProps {
-    RolesRequirement?: Application.Types.SecurityRoleName[]
+    EditionRequirement?: 'Enterprise' | 'Base',
     SetMeetsRequirements: (status: boolean) => void,
     FeatureName: string,
     Target: string,
     Show: boolean
 }
 
-const RoleRestrictionTooltip: React.FunctionComponent<IProps> = (props) => {
-    const roles = useAppSelector(SelectRoles);
-    const inRoles: boolean = props.RolesRequirement.some(role => roles.indexOf(role) >= 0);
+const EditionRestrictionTooltip: React.FunctionComponent<IProps> = (props) => {
+    let dispatch = useAppDispatch();
+
+    const configStatus = useAppSelector(ConfigSlice.XDAConfigStatus);
+    const config = useAppSelector(ConfigSlice.XDAConfig);
+    const inSpecifiedEdition = config.EditionStatus[props.EditionRequirement] ?? false;
 
     React.useEffect(() => {
-        props.SetMeetsRequirements(inRoles);
-    }, [inRoles]);
+        props.SetMeetsRequirements(inSpecifiedEdition);
+    }, [inSpecifiedEdition]);
+
+    const message: string = React.useMemo(() => {
+        if (!inSpecifiedEdition) {
+            switch (configStatus) {
+                case 'error': return "Unable to retrieve edition status.";
+                case 'idle': return `${props.FeatureName} is only available in ${props.EditionRequirement ?? 'Enterprise'} Edition.`;
+                default: return "Validating License..."
+            }
+        }
+        return undefined;
+    }, [configStatus, inSpecifiedEdition]);
+
+    React.useEffect(() => {
+        if (configStatus == 'uninitiated' || configStatus == 'changed')
+            dispatch(ConfigSlice.FetchXDAConfig());
+    }, [configStatus]);
+
+    if (inSpecifiedEdition) return null;
 
     return (
         <ToolTip Show={props.Show} Position={'bottom'} Target={props.Target}>
-            {`${props.FeatureName} is unavailable for your role(s).`}
+            {message}
         </ToolTip>
     );
 }
 
-export default RoleRestrictionTooltip;
+export default EditionRestrictionTooltip;

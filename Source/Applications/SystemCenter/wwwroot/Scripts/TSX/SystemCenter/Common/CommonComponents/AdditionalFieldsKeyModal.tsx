@@ -26,7 +26,7 @@ import * as _ from 'lodash';
 import { SystemCenter, Application } from '@gpa-gemstone/application-typings';
 import { LoadingIcon, Modal, ServerErrorIcon, Search } from '@gpa-gemstone/react-interactive';
 import { result } from 'lodash';
-import ResultDisplay from '../ExternalDB/TableTesting/ResultDisplay';
+import ResultDisplay from '../../ExternalDB/TableTesting/ResultDisplay';
 
 declare var homePath: string;
 

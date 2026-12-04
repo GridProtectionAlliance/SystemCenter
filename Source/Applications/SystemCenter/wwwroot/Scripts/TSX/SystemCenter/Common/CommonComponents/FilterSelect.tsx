@@ -24,11 +24,11 @@
 
 import * as React from 'react';
 import * as _ from 'lodash';
-import { ByMeterSlice, ByAssetSlice, ByLocationSlice, CustomerSlice } from '../Store/Store';
+import { ByMeterSlice, ByAssetSlice, ByLocationSlice, CustomerSlice } from '../../Store/Store';
 import { OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
 import { Search, GenericController } from '@gpa-gemstone/react-interactive';
 import { DefaultSelects } from '@gpa-gemstone/common-pages';
-import { useAppSelector, useControllerFetch } from '../hooks';
+import { useAppSelector, useControllerFetch } from '../../hooks';
 import { Column } from '@gpa-gemstone/react-table';
 
 declare var homePath: string;

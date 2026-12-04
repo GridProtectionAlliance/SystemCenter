@@ -24,11 +24,11 @@
 import * as React from 'react';
 import * as _ from 'lodash';
 import { SystemCenter, Application } from '@gpa-gemstone/application-typings';
-import { AssetAttributes } from '../AssetAttribute/Asset';
+import { AssetAttributes } from '../../AssetAttribute/Asset';
 import { LoadingIcon, LoadingScreen, Search, ServerErrorIcon } from '@gpa-gemstone/react-interactive';
 import AdditionalFieldsKeyModal from './AdditionalFieldsKeyModal';
 import AdditionalFieldsValueField from './AdditionalFieldsValueField';
-import { OpenXDA } from '../global';
+import { OpenXDA } from '../../global';
 
 interface IProps {
     ID: number,

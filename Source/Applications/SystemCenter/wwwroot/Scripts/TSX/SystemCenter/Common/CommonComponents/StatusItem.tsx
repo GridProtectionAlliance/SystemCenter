@@ -24,7 +24,7 @@
 import * as React from 'react'
 import { ToolTip } from '@gpa-gemstone/react-forms'
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
-import { SystemCenter as SC } from '../global'
+import { SystemCenter as SC } from '../../global'
 import { ServerErrorIcon } from '@gpa-gemstone/react-interactive'
 import { Application } from '@gpa-gemstone/application-typings'
 
