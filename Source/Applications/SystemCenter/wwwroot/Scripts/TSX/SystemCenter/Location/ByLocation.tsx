@@ -28,12 +28,14 @@ import { useNavigate } from "react-router-dom";
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { Application, SystemCenter } from '@gpa-gemstone/application-typings';
 import { AssetAttributes } from '../AssetAttribute/Asset';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
 import { Search, Modal } from '@gpa-gemstone/react-interactive';
 import { Input, TextArea } from '@gpa-gemstone/react-forms';
 import { DefaultSearch } from '@gpa-gemstone/common-pages';
 import { ByLocationSlice } from '../Store/Store';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -170,7 +172,7 @@ const ByLocation: Application.Types.iByComponent = (props) => {
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Location&LocationID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Location, new URLSearchParams({ LocationID: item.row.ID.toString() })));
     }
 
     function valid(field: keyof (SystemCenter.Types.DetailedLocation)): boolean {

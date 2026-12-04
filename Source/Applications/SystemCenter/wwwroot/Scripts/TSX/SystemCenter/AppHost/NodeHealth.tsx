@@ -28,8 +28,8 @@ import * as React from 'react';
 import { Application } from '@gpa-gemstone/application-typings';
 import { Console } from '@gpa-gemstone/react-interactive';
 import { SystemCenter as SC } from '../global';
-import StatusDetails from '../CommonComponents/StatusDetails';
-import { INamedStatusItem } from '../CommonComponents/StatusItem';
+import StatusDetails from '../Common/CommonComponents/StatusDetails';
+import { INamedStatusItem } from '../Common/CommonComponents/StatusItem';
 import moment from 'moment';
 
 export interface IProps {

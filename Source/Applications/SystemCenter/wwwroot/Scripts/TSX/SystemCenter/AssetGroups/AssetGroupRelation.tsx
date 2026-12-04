@@ -24,13 +24,13 @@
 import * as React from 'react'
 import { GenericController, LoadingScreen, ServerErrorIcon, Search, SearchBar } from '@gpa-gemstone/react-interactive'
 import { OpenXDA, Application } from '@gpa-gemstone/application-typings';
-import GenericRelation from '../CommonComponents/GenericRelation'
+import GenericRelation from '../Common/CommonComponents/GenericRelation'
 import { SystemCenter as SC, OpenXDA as LocalXDA } from '../global';
 import { useAppSelector, useDBSearch } from '../hooks'
-import ControllerSelectPopup from '../CommonComponents/ControllerSelectPopup';
+import ControllerSelectPopup from '../Common/CommonComponents/ControllerSelectPopup';
 import { Column } from '@gpa-gemstone/react-table';
 import { SelectRoles } from '../Store/UserSettings';
-import { OperationResult } from '../CommonComponents/ResultAlert';
+import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 import moment from 'moment';
 
 type AssetGroupRecordType = OpenXDA.Types.Meter | OpenXDA.Types.Asset

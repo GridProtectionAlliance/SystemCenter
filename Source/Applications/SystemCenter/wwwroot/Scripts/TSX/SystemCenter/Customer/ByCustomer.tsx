@@ -27,10 +27,12 @@ import { useNavigate } from "react-router-dom";
 import { Application, OpenXDA } from '@gpa-gemstone/application-typings';
 import { Modal, GenericController } from '@gpa-gemstone/react-interactive';
 import CustomerForm from './CustomerForm';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import { SystemCenter as SC } from '../global';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -58,7 +60,7 @@ const ByCustomer: Application.Types.iByComponent = (props) => {
     const [showEXTModal, setShowExtModal] = React.useState<boolean>(false);
     const [refreshCount, refreshData] = React.useState<number>(0);
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Customer&CustomerID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Customer, new URLSearchParams({ CustomerID: item.row.ID.toString() })));
     }
 
     return (

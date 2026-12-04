@@ -29,7 +29,7 @@ import { Application } from '@gpa-gemstone/application-typings';
 import { LoadingIcon, GenericController } from '@gpa-gemstone/react-interactive'
 import { FormatDuration } from '@gpa-gemstone/helper-functions';
 import { ErrorBoundary } from '@gpa-gemstone/common-pages'
-import FileGroupAnalysisJobPriority from '../CommonComponents/FileGroupAnalysisJobPriority';
+import FileGroupAnalysisJobPriority from '../Common/CommonComponents/FileGroupAnalysisJobPriority';
 
 
 const FileController = new GenericController<OpenXDA.AnalysisTask>(`${homePath}api/OpenXDA/AnalysisTask`, "TimeQueued", false);

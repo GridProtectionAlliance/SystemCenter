@@ -27,7 +27,7 @@ import {  Modal, Warning } from '@gpa-gemstone/react-interactive';
 import { Application } from '@gpa-gemstone/application-typings';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { ApplicationNodeSlice } from '../Store/Store';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import { SystemCenter } from '../global';
 import { CreateGuid } from '@gpa-gemstone/helper-functions';
 

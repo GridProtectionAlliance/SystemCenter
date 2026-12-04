@@ -31,7 +31,7 @@ import MeterProperties from './PropertyUI/MeterProperties';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
-import AdditionalFieldsProperties from '../CommonComponents/AdditionalFieldsProperties';
+import AdditionalFieldsProperties from '../Common/CommonComponents/AdditionalFieldsProperties';
 
 declare var homePath: string;
 

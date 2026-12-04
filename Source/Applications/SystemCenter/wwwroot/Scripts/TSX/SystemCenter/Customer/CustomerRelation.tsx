@@ -23,14 +23,14 @@
 
 import * as React from 'react';
 import { Application, OpenXDA } from '@gpa-gemstone/application-typings'
-import GenericRelation from '../CommonComponents/GenericRelation';
+import GenericRelation from '../Common/CommonComponents/GenericRelation';
 import { OpenXDA as LocalXDA, SystemCenter as SC } from '../global';
 import { GenericController, Search, SearchBar, LoadingScreen, ServerErrorIcon } from '@gpa-gemstone/react-interactive';
-import ControllerSelectPopup from '../CommonComponents/ControllerSelectPopup';
+import ControllerSelectPopup from '../Common/CommonComponents/ControllerSelectPopup';
 import { Column } from '@gpa-gemstone/react-table';
 import { SelectRoles } from '../Store/UserSettings';
 import { useAppSelector, useDBSearch } from '../hooks';
-import { OperationResult } from '../CommonComponents/ResultAlert';
+import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 import moment from 'moment';
 
 interface IProps {

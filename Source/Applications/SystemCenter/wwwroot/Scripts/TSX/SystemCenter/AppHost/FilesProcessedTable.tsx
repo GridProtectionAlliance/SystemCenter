@@ -29,7 +29,7 @@ import { Application } from '@gpa-gemstone/application-typings';
 import { LoadingIcon, GenericController, Search } from '@gpa-gemstone/react-interactive'
 import { ErrorBoundary } from '@gpa-gemstone/common-pages'
 import { ToolTip } from '@gpa-gemstone/react-forms'
-import FileGroupAnalysisJobPriority from '../CommonComponents/FileGroupAnalysisJobPriority';
+import FileGroupAnalysisJobPriority from '../Common/CommonComponents/FileGroupAnalysisJobPriority';
 
 interface IProps {
     FilteredHour: string

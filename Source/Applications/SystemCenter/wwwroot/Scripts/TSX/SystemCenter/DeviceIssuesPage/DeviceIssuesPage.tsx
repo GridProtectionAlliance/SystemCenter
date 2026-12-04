@@ -24,7 +24,7 @@
 import { OpenXDA } from '@gpa-gemstone/application-typings';
 import { TabSelector } from '@gpa-gemstone/react-interactive';
 import * as React from 'react';
-import NoteWindow from '../CommonComponents/NoteWindow';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
 import OpenMICIssuesPage from './OpenMICIssuesPage';
 import MiMDIssuesPage from './MiMDIssuesPage';
 import OpenXDAIssuesPage from './OpenXDAIssuesPage';

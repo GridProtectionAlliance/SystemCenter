@@ -27,7 +27,9 @@ import { Application, OpenXDA } from '@gpa-gemstone/application-typings';
 import SystemSettingsTab from './SystemSettingsTab'
 import RemoteAssetTab from './RemoteAssetTab'
 import RemoteMeterTab from './RemoteMeterTab';
-import GenericRecord, { IRecordTabs } from '../CommonComponents/GenericRecord';
+import GenericRecord, { IRecordTabs } from '../Common/CommonComponents/GenericRecord';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 declare type Tab = 'systemSettings' | 'remoteMeter' | 'remoteAsset'
@@ -99,7 +101,7 @@ function RemoteXDAInstance({ Roles, ID, Tab }: IProps) {
             ControllerPath={`${homePath}api/OpenXDA/remoteXDAInstance`}
             DefaultSort={"Name"}
             GetOnePath={`${homePath}api/OpenXDA/remoteXDAInstance/One/`}
-            Redirect={`${homePath}index.cshtml?name=RemoteXDAInstanceMain`}
+            Redirect={GetURL(SCUrl.RemoteXDAInstances)}
             DefaultTab={"systemSettings"}
             GetName={(record) => record.Name}
             Tabs={tabs}

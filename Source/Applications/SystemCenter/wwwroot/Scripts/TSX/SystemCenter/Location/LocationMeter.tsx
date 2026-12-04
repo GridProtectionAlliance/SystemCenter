@@ -27,6 +27,8 @@ import { OpenXDA } from '@gpa-gemstone/application-typings';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
 import { ServerErrorIcon, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { useNavigate } from "react-router-dom";
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 const PagingID = 'LocationMeterPage';
@@ -76,7 +78,7 @@ function LocationMeterWindow(props: { Location: OpenXDA.Types.Location }): JSX.E
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Meter&MeterID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Meter, new URLSearchParams({ MeterID: item.row.ID.toString() })));
     }
 
     return (

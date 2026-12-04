@@ -30,7 +30,9 @@ import { useAppSelector, useAppDispatch } from '../hooks';
 import { ApplicationCategorySlice } from '../Store/Store';
 import { Input } from '@gpa-gemstone/react-forms';
 import { useNavigate } from "react-router-dom";
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 //TODO: remove this interface and use interface from gemstone when new gemstone application-typing is published (check for it being used anywhere else too)
 export interface ApplicationCategory {
@@ -85,7 +87,7 @@ const ByApplicationCategory: Application.Types.iByComponent = () => {
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=ApplicationCategory&ID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.ApplicationCategory, new URLSearchParams({ ID: item.row.ID.toString() })));
     }
 
     return (

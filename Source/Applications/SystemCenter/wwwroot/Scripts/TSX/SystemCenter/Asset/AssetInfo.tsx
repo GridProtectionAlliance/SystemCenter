@@ -40,7 +40,7 @@ import TransformerAttributes from '../AssetAttribute/Transformer';
 import DERAttributes from '../AssetAttribute/DER';
 import { SelectRoles } from '../Store/UserSettings';
 import { useAppSelector } from '../hooks';
-import AdditionalFieldsProperties from '../CommonComponents/AdditionalFieldsProperties';
+import AdditionalFieldsProperties from '../Common/CommonComponents/AdditionalFieldsProperties';
 import GenerationAttributes from '../AssetAttribute/Generation';
 import StationAuxAttributes from '../AssetAttribute/StationAux';
 import StationBatteryAttributes from '../AssetAttribute/StationBattery';

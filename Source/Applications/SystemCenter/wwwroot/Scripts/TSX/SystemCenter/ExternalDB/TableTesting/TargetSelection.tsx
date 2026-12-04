@@ -24,7 +24,7 @@
 import * as React from 'react';
 import * as _ from 'lodash';
 import { OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
-import FilterSelect from '../../CommonComponents/FilterSelect';
+import FilterSelect from '../../Common/CommonComponents/FilterSelect';
 
 interface IProps {
     SetSelectedID: (id: number | undefined) => void;
