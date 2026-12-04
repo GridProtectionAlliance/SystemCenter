@@ -27,13 +27,17 @@ import { OpenXDA } from '@gpa-gemstone/application-typings'
 import LocationInfoWindow from './LocationInfo';
 import LocationMeterWindow from './LocationMeter';
 import LocationAssetWindow from './LocationAsset';
-import NoteWindow from '../CommonComponents/NoteWindow';
-import AdditionalFieldsWindow from '../CommonComponents/AdditionalFieldsWindow';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
+import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 import { TabSelector, Warning, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import LocationImagesWindow from './LocationImages';
 import LocationDrawingsWindow from './LocationDrawings';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
+import { useNavigate } from "react-router-dom";
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
+
 
 declare var homePath: string;
 type Tab = 'notes' | 'locationInfo' | 'additionalFields' | 'meters' | 'assets' | 'extDB' | 'images' | 'drawings'
@@ -41,6 +45,7 @@ type Tab = 'notes' | 'locationInfo' | 'additionalFields' | 'meters' | 'assets' |
 interface IProps { LocationID: number, Tab: Tab }
 
 function Location(props: IProps) {
+    let navigate = useNavigate();
     const [showDelete, setShowDelete] = React.useState<boolean>(false);
     const [loadDelete, setLoadDelete] = React.useState<boolean>(false);
     const [location, setLocation] = React.useState<OpenXDA.Types.Location>(null);
@@ -90,7 +95,7 @@ function Location(props: IProps) {
             async: true
         });
         handle.done(() => {
-            window.location.href = homePath + 'index.cshtml?name=Locations'
+            navigate(GetURL(SCUrl.Locations));
         })
         handle.then((d) => setLoadDelete(false))
         return handle;

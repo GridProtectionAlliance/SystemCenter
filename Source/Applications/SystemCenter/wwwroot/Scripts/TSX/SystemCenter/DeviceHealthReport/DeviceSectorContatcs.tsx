@@ -31,9 +31,9 @@
 //import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
 //import MeterChannelScalingWindow from '../Meter/MeterChannelScaling';
 //import MeterAssetWindow from '../Meter/MeterAsset';
-//import NoteWindow from '../CommonComponents/NoteWindow';
-//import AdditionalFieldsWindow from '../CommonComponents/AdditionalFieldsWindow';
-//import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
+//import NoteWindow from '../Common/CommonComponents/NoteWindow';
+//import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
+//import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
 //import { Warning, LoadingScreen, TabSelector } from '@gpa-gemstone/react-interactive';
  
 //declare var homePath: string;

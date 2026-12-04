@@ -24,7 +24,7 @@
 import * as React from 'react';
 import * as _ from 'lodash';
 import { Application, OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
-import { SystemCenter as SC } from '../global';
+import { SystemCenter as SC } from '../../global';
 import { Search, Modal, GenericController, SearchBar, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';

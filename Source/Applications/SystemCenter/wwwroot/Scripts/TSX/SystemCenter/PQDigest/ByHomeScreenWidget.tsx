@@ -23,7 +23,7 @@
 
 import * as React from 'react';
 import HomeScreenWidgetForm from './HomeScreenWidgetForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import {  GenericController, Modal } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { AllWidgets } from '../../../../../EventWidgets/TSX/WidgetWrapper';

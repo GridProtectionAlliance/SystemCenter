@@ -27,10 +27,10 @@ import { GenericController, LoadingScreen } from '@gpa-gemstone/react-interactiv
 import { Column, Paging, Table } from '@gpa-gemstone/react-table';
 import moment from 'moment';
 import * as React from 'react';
-import Reason from '../CommonComponents/Reason';
-import EditionRestrictionTooltip from '../CommonComponents/Restrictions/EditionRestrictionTooltip';
-import RoleRestrictionTooltip from '../CommonComponents/Restrictions/RoleRestrictionTooltip';
-import EditionLockModal from '../CommonComponents/Restrictions/EditionLockModal';
+import Reason from '../Common/CommonComponents/Reason';
+import EditionRestrictionTooltip from '../Common/CommonComponents/Restrictions/EditionRestrictionTooltip';
+import RoleRestrictionTooltip from '../Common/CommonComponents/Restrictions/RoleRestrictionTooltip';
+import EditionLockModal from '../Common/CommonComponents/Restrictions/EditionLockModal';
 
 const DataOperationFailureController = new GenericController<LocalXDA.DataOperationFailure>(`${homePath}api/OpenXDA/DataOperationFailure`, "ID", true);
 

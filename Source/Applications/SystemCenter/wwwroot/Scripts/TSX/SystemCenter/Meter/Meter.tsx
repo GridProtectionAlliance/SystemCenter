@@ -33,26 +33,32 @@ import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
 import ChannelScalingWindow from './ChannelScaling/ChannelScalingWindow';
 import MeterAssetWindow from '../Meter/MeterAsset';
 import MeterMaintenanceWindow from '../Meter/MeterMaintenance';
-import NoteWindow from '../CommonComponents/NoteWindow';
-import AdditionalFieldsWindow from '../CommonComponents/AdditionalFieldsWindow';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
+import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 import MeterConfigurationHistoryWindow from './MeterConfigurationHistory';
 import { Warning, LoadingScreen, TabSelector, Modal } from '@gpa-gemstone/react-interactive';
 import DataRescueWindow from './Advanced/MeterDataRescue';
 import DataMergeWindow from './Advanced/MeterDataMerge';
 import DataDeleteWindow from './Advanced/MeterDataDelete';
+import { useNavigate } from "react-router-dom";
 import { CreateGuid } from '@gpa-gemstone/helper-functions';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
 import AssetGroupRelation from '../AssetGroups/AssetGroupRelation';
 import CustomerRelation from '../Customer/CustomerRelation';
-import { OperationResult } from '../CommonComponents/ResultAlert';
+import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
+ 
 declare var homePath: string;
 declare type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
 
 interface IProps { MeterID: number, Tab: Tab }
 
 function Meter(props: IProps) {
+    let navigate = useNavigate();
+
     const [meter, setMeter] = React.useState<OpenXDA.Types.Meter>(null);
     const [tab, setTab] = React.useState(getTab());
     const [showAdvanced, setShowAdvanced] = React.useState<boolean>(false);
@@ -114,7 +120,7 @@ function Meter(props: IProps) {
             async: true
         });
         handle.done(() => {
-            window.location.href = homePath + 'index.cshtml?name=Meters'
+            navigate(GetURL(SCUrl.Meters));
         })
         handle.then((d) => setLoadDelete(false))
         return handle;
@@ -136,7 +142,7 @@ function Meter(props: IProps) {
         // the user navigates to data merge
         const guid = CreateGuid();
         const returnToMeters = () => {
-            window.location.href = homePath + 'index.cshtml?name=Meters';
+            navigate(GetURL(SCUrl.Meters));
         };
         const newWindow = () =>
             <DataMergeWindow key={guid} Meter={meter} OnMerge={returnToMeters} />;
@@ -150,7 +156,7 @@ function Meter(props: IProps) {
         // the user navigates to data delete
         const guid = CreateGuid();
         const returnToMeters = () => {
-            window.location.href = homePath + 'index.cshtml?name=Meters';
+            navigate(GetURL(SCUrl.Meters));
         };
         const newWindow = () =>
             <DataDeleteWindow key={guid} Meter={meter} OnDelete={returnToMeters} />;

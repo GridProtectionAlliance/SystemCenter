@@ -28,10 +28,10 @@ import { Search, GenericController } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { BlankRemoteXDAAsset, RemoteAssetForm } from './RemoteAssetForm';
 import AssetSelect from '../Asset/AssetSelect';
-import GenericRelation from '../CommonComponents/GenericRelation';
+import GenericRelation from '../Common/CommonComponents/GenericRelation';
 import { SystemCenter as SC } from '../global';
 import { SelectRoles } from '../Store/UserSettings';
-import { OperationResult } from '../CommonComponents/ResultAlert';
+import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 import { useAppSelector } from '../hooks';
 import moment from 'moment';
 

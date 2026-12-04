@@ -27,7 +27,7 @@ import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { GenericController, Modal, Warning } from '@gpa-gemstone/react-interactive';
 import { Application } from '@gpa-gemstone/application-typings';
 import { SystemCenter } from '../global';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import { useControllerFetch } from '../hooks';
 
 export interface DBCleanup {

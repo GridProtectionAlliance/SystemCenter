@@ -27,7 +27,9 @@ import { Application } from '@gpa-gemstone/application-typings';
 import { GenericController, Modal } from '@gpa-gemstone/react-interactive';
 import {SystemCenter as localSC } from '../global'
 import ValueListGroupForm from './ValueListGroupForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 const controllerPath = `${homePath}api/ValueListGroup`;
 const ValueListGroupController = new GenericController<localSC.ValueListGroupView>(controllerPath, "ID", true);
@@ -46,7 +48,7 @@ const ValueListGroups: Application.Types.iByComponent = () => {
     const [record, setRecord] = React.useState<localSC.ValueListGroupView>(emptyRecord);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=ValueListGroup&GroupID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.ValueList, new URLSearchParams({ GroupID: item.row.ID.toString() })));
     }
 
     return (

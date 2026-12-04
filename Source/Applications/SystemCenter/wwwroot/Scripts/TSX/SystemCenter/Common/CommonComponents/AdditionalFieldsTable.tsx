@@ -28,7 +28,7 @@ import { LoadingScreen, ServerErrorIcon } from '@gpa-gemstone/react-interactive'
 import { Column, Table, Paging } from '@gpa-gemstone/react-table';
 import * as _ from 'lodash';
 import * as React from 'react';
-import { OpenXDA as LocalXDA } from '../global';
+import { OpenXDA as LocalXDA } from '../../global';
 import AdditionalFieldsKeyModal from './AdditionalFieldsKeyModal';
 import AdditionalFieldsValueField from './AdditionalFieldsValueField';
 

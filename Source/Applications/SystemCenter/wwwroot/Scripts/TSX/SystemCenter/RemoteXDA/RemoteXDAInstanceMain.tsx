@@ -28,9 +28,11 @@ import { Application, OpenXDA } from '@gpa-gemstone/application-typings';
 import { GenericController, Modal } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { RemoteXDAInstanceForm, BlankRemoteXDAInstance } from './RemoteXDAInstanceForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
-import EditionLockPage from '../CommonComponents/Restrictions/EditionLockPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import EditionLockPage from '../Common/CommonComponents/Restrictions/EditionLockPage';
 import { SystemCenter } from '../global';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -49,7 +51,7 @@ const RemoteXDAInstanceMain: Application.Types.iByComponent = (props) => {
     const [newInstErrors, setNewInstErrors] = React.useState<string[]>([]);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=RemoteXDAInstance&ID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.RemoteXDAInstance, new URLSearchParams({ ID: item.row.ID.toString() })));
     }
 
     return (

@@ -27,7 +27,7 @@ import { OpenXDA, Application } from '@gpa-gemstone/application-typings';
 import { Modal, Warning, GenericController } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import EventTagForm from './EventTagForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 
 const emptyRecord: OpenXDA.Types.EventTag = { ID: 0, Name: '', Description: '', ShowInFilter: false };
 const fieldCols: SC.IByCol<OpenXDA.Types.EventTag>[] = [

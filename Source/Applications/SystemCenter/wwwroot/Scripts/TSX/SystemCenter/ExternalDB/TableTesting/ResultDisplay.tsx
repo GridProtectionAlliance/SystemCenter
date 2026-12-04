@@ -25,7 +25,7 @@ import * as React from 'react';
 import { Application } from '@gpa-gemstone/application-typings';
 import { ServerErrorIcon, Search, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { Paging, ConfigurableTable, ConfigurableColumn, Column, FilterableColumn } from '@gpa-gemstone/react-table';
-import StatusDetails from '../../CommonComponents/StatusDetails'
+import StatusDetails from '../../Common/CommonComponents/StatusDetails'
 import { SystemCenter as SC } from '../../global'
 import * as _ from 'lodash';
 

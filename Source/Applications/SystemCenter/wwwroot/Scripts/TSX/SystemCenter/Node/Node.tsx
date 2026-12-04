@@ -29,6 +29,8 @@ import { Application } from '@gpa-gemstone/application-typings'
 import { SystemCenter as SC } from '../global'
 import { useNavigate } from 'react-router-dom';
 import { IOpenXDANode, convertToXDANode, IHostRegistration, INodeType } from './NodeAttributes'
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 
 declare var homePath: string;
@@ -62,7 +64,7 @@ export default function Node(props: IProps) {
         setDeleteStatus('loading');
         const controller = new GenericController<IOpenXDANode>(`${homePath}api/openXDA/Node`, 'ID')
         controller.DBAction('DELETE', convertToXDANode(node, nodeTypes, appHosts)).done(() => {
-            navigate(`${homePath}index.cshtml?name=TaskRunners`);
+            navigate(GetURL(SCUrl.TaskRunners));
         }).fail(() => {
             setDeleteStatus('error');
         });

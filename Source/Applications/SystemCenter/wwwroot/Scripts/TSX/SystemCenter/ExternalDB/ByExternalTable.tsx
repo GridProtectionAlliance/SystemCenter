@@ -28,7 +28,9 @@ import { GenericController, Modal } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import ExternalDBTableForm from './ExternalDBTableForm';
 import { SystemCenter as SC } from '../global';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 const fieldCols: SC.IByCol<SystemCenter.Types.DetailedExtDBTables>[] = [
@@ -63,7 +65,7 @@ const ByExternalTable: Application.Types.iByComponent = (props) => {
     }, [record]);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=ExternalTable&ID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.ExternalTable, new URLSearchParams({ ID: item.row.ID.toString() })));
     }
 
     return (

@@ -25,9 +25,11 @@ import * as React from 'react';
 import * as _ from 'lodash';
 import { useNavigate } from "react-router-dom";
 import { Application, OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
 import { Search, Modal, LoadingIcon, ServerErrorIcon, GenericController, SearchBar } from '@gpa-gemstone/react-interactive';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -102,7 +104,7 @@ const ByLineSegment: Application.Types.iByComponent = (props) => {
 
 
     const handleSelect = React.useCallback((ID: number) => {
-        navigate(`${homePath}index.cshtml?name=LineSegment&AssetID=${ID}`);
+        navigate(GetURL(SCUrl.LineSegment, new URLSearchParams({ AssetID: ID.toString() })));
     }, []);
 
     const getEnum = React.useCallback((setOptions, field) => {

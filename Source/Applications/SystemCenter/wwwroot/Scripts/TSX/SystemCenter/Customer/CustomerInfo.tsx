@@ -26,7 +26,7 @@ import CustomerForm from './CustomerForm';
 import { ToolTip } from '@gpa-gemstone/react-forms';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { OpenXDA } from '@gpa-gemstone/application-typings'
-import AdditionalFieldsProperties from '../CommonComponents/AdditionalFieldsProperties';
+import AdditionalFieldsProperties from '../Common/CommonComponents/AdditionalFieldsProperties';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
 

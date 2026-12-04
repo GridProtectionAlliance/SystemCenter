@@ -26,7 +26,7 @@ import * as _ from 'lodash';
 import { LoadingScreen, GenericController, SearchBar } from '@gpa-gemstone/react-interactive';
 import { ISecurityGroup } from '../Types';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
-import ControllerSelectPopup from '../../CommonComponents/ControllerSelectPopup'
+import ControllerSelectPopup from '../../Common/CommonComponents/ControllerSelectPopup'
 
 const RemoteUserAccountController = new GenericController<Application.Types.iUserAccount>(`${homePath}api/SystemCenter/RemoteUserAccount`, "Name", false);
 

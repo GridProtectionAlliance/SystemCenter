@@ -33,6 +33,8 @@ import { AssetGroupSlice, ByMeterSlice } from '../Store/Store';
 import { DefaultSearch, DefaultSelects } from '@gpa-gemstone/common-pages';
 import { useAppDispatch, useAppSelector, useControllerFetch } from '../hooks';
 import AssetSelect from '../Asset/AssetSelect';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -186,7 +188,7 @@ const ByAssetGroup: Application.Types.iByComponent = (props) => {
             Promise.all([handle1,handle2, handle3]).then((x) => {
                 sessionStorage.clear();
                 dispatch(AssetGroupSlice.SetChanged())
-                navigate(`${homePath}index.cshtml?name=AssetGroup&AssetGroupID=${d.ID}`);
+                navigate(GetURL(SCUrl.AssetGroup, new URLSearchParams({ AssetGroupID: d.ID.toString() })));
             }, (msg) => {
                 if (msg.status == 500)
                     alert(msg.responseJSON.ExceptionMessage)
@@ -199,7 +201,7 @@ const ByAssetGroup: Application.Types.iByComponent = (props) => {
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=AssetGroup&AssetGroupID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.AssetGroup, new URLSearchParams({ AssetGroupID: item.row.ID.toString() })));
     }
 
     function valid(field: keyof (extendedAssetGroup)): boolean {
