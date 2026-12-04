@@ -27,7 +27,7 @@ import { AssetAttributes } from '../AssetAttribute/Asset';
 import { LoadingIcon, ServerErrorIcon } from '@gpa-gemstone/react-interactive';
 import { Input, TextArea, ToolTip } from '@gpa-gemstone/react-forms';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
-import AdditionalFieldsProperties from '../CommonComponents/AdditionalFieldsProperties';
+import AdditionalFieldsProperties from '../Common/CommonComponents/AdditionalFieldsProperties';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
 declare var homePath: string;

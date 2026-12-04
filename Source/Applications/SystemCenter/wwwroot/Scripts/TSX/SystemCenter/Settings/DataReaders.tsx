@@ -26,7 +26,7 @@ import { Input } from '@gpa-gemstone/react-forms';
 import { GenericController, Modal, Warning } from '@gpa-gemstone/react-interactive';
 import * as React from 'react';
 import { SystemCenter } from '../global';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 
 const controllerPath = `${homePath}api/OpenXDA/DataReader`;
 const DataReaderController = new GenericController<OpenXDA.Types.DataReader>(controllerPath, "ID", true);

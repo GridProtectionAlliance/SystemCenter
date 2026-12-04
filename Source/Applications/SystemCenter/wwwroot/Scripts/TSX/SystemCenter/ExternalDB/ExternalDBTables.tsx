@@ -30,6 +30,8 @@ import ExternalDBTableForm from './ExternalDBTableForm';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { GenericController, Modal, Warning, Search } from '@gpa-gemstone/react-interactive';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 export default function ExternalDBTables(props: { ID: number }) {
     let navigate = useNavigate();
@@ -96,7 +98,7 @@ export default function ExternalDBTables(props: { ID: number }) {
     }
 
     function handleSelect(item) {
-            navigate(`${homePath}index.cshtml?name=ExternalTable&ID=${item.row.ID}`);
+            navigate(GetURL(SCUrl.ExternalTable, new URLSearchParams({ ID: item.row.ID.toString() })));
     }
 
     return (

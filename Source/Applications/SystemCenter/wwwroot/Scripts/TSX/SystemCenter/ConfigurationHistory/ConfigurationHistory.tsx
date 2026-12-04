@@ -31,6 +31,9 @@ import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
 import { ServerErrorIcon, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { ToolTip } from '@gpa-gemstone/react-forms';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
+
 
 declare var homePath: string;
 declare var ace: any;
@@ -132,7 +135,7 @@ function ConfigurationHistory(props: { MeterConfigurationID: number, MeterKey: s
             cache: false,
             async: true
         }).done((data: OpenXDA.Types.MeterConfiguration) =>
-            navigate(`${homePath}index.cshtml?name=ConfigurationHistory&MeterKey=${props.MeterKey}&MeterConfigurationID=${data.ID}`)
+            navigate(GetURL(SCUrl.ConfigurationHistory, new URLSearchParams({ MeterKey: props.MeterKey, MeterConfigurationID: data.ID.toString() })))
         );
     }
 
@@ -173,7 +176,7 @@ function ConfigurationHistory(props: { MeterConfigurationID: number, MeterKey: s
                 </div>
                 <div className="col-4 align-self-center">
                     <button className="btn btn-secondary pull-right" onClick={() =>
-                        navigate(`${homePath}index.cshtml?name=Meter&MeterID=${meterConfiguration.MeterID}`)
+                        navigate(GetURL(SCUrl.Meter, new URLSearchParams({ MeterID: meterConfiguration.MeterID.toString() })))
                     }>Meter Details</button>
                 </div>
             </div>

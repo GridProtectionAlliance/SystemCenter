@@ -27,10 +27,11 @@ import { useNavigate } from "react-router-dom";
 import { OpenXDA, Application } from '@gpa-gemstone/application-typings';
 import { Modal } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
-
 import MATLABAnalyticForm from './MATLABAnalyticForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
-import EditionLockPage from '../CommonComponents/Restrictions/EditionLockPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import EditionLockPage from '../Common/CommonComponents/Restrictions/EditionLockPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 const controllerPath = `${homePath}api/OpenXDA/MATLABAnalytic`;
 
@@ -66,7 +67,7 @@ const MATLABAnalytics: Application.Types.iByComponent = (props) => {
 
     function handleSelect(item) {
         if (props.Roles.indexOf('Administrator') != -1)
-            navigate(`${homePath}index.cshtml?name=MATLABAnalytic&AnalyticID=${item.row.ID}`);
+            navigate(GetURL(SCUrl.MATLABAnalytic, new URLSearchParams({ AnalyticID: item.row.ID.toString() })));
     }
 
     return (

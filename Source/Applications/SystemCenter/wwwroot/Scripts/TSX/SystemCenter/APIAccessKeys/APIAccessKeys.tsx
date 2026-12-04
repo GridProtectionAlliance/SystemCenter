@@ -26,7 +26,7 @@ import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { CreateGuid } from '@gpa-gemstone/helper-functions';
 import { Alert, GenericController, Modal, Warning } from '@gpa-gemstone/react-interactive';
 import * as React from 'react';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import { SystemCenter } from '../global';
 import { useAppDispatch } from '../hooks';
 import { APIAccessKeySlice } from '../Store/Store';

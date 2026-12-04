@@ -23,7 +23,7 @@
 
 import * as React from 'react';
 import CurveForm from './CurveForm';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
 import { Application, OpenXDA } from '@gpa-gemstone/application-typings';
 import { GenericController, Modal, Warning } from '@gpa-gemstone/react-interactive';
 import { SystemCenter } from '../global';

@@ -33,6 +33,8 @@ import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { useAppSelector } from '../hooks';
 import AssetSelect from '../Asset/AssetSelect';
 import { SelectRoles } from '../Store/UserSettings';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -122,7 +124,7 @@ function AssetAssetGroupWindow(props: { AssetGroupID: number }) {
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Asset&AssetID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Asset, new URLSearchParams({ AssetID: item.row.ID.toString() })));
     }
 
     return (

@@ -34,6 +34,8 @@ import { DefaultSelects } from '@gpa-gemstone/common-pages';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { SelectRoles } from '../Store/UserSettings';
 import { useAppSelector } from '../hooks';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 
 declare var homePath: string;
@@ -171,7 +173,7 @@ function MeterAssetGroupWindow(props: { AssetGroupID: number }) {
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Meter&MeterID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Meter, new URLSearchParams({ MeterID: item.row.ID.toString() })));
     }
 
     return (

@@ -25,10 +25,10 @@ import * as React from 'react';
 import * as _ from 'lodash';
 import { OpenXDA } from '@gpa-gemstone/application-typings';
 import { RemoteXDAInstanceForm } from './RemoteXDAInstanceForm';
-import GenericInfo from '../CommonComponents/GenericInfo';
+import GenericInfo from '../Common/CommonComponents/GenericInfo';
 import { SelectRoles } from '../Store/UserSettings'; 
 import { useAppSelector } from '../hooks';
-import { OperationResult } from '../CommonComponents/ResultAlert'; 
+import { OperationResult } from '../Common/CommonComponents/ResultAlert'; 
 
 interface IProps {
     OriginalRecord: OpenXDA.Types.RemoteXDAInstance

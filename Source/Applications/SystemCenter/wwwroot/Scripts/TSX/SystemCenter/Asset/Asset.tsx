@@ -31,9 +31,9 @@ import AssetLocationWindow from './AssetLocation';
 import AssetMeterWindow from './AssetMeter';
 import AssetChannelWindow from './AssetChannel';
 import { useNavigate } from 'react-router-dom';
-import NoteWindow from '../CommonComponents/NoteWindow';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
 import AssetConnectionWindow from './AssetConnection';
-import AdditionalFieldsWindow from '../CommonComponents/AdditionalFieldsWindow';
+import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 import { getAssetTypes } from '../../../TS/Services/Asset';
 import LineSegmentWindow from '../AssetAttribute/LineSegmentWindow';
 import { LoadingScreen, TabSelector, Warning } from '@gpa-gemstone/react-interactive';
@@ -42,7 +42,9 @@ import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
 import AssetGroupRelation from '../AssetGroups/AssetGroupRelation';
 import CustomerRelation from '../Customer/CustomerRelation';
-import { OperationResult } from '../CommonComponents/ResultAlert'; 
+import { OperationResult } from '../Common/CommonComponents/ResultAlert'; 
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 declare type Tab = 'notes' | 'assetInfo' | 'substations' | 'meters' | 'connections' | 'additionalFields' | 'extDB' | 'segments' | 'sourceImpedances' | 'channels' | 'assetGroups' | 'customers';
@@ -118,9 +120,9 @@ function Asset(props: IProps) {
         handle.done((msg) => {
             sessionStorage.clear();
             if (window.location.href.includes('LineSegment'))
-                navigate(`${homePath}index.cshtml?name=LineSegments`);
+                navigate(GetURL(SCUrl.LineSegments));
             else
-                navigate(`${homePath}index.cshtml?name=Assets`);
+                navigate(GetURL(SCUrl.Assets));
         });
         handle.then((d) => setLoadDelete(false))
         return handle;

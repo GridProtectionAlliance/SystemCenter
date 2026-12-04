@@ -26,11 +26,11 @@ import { LoadingIcon, LoadingScreen, Modal, Search, SearchBar, Warning, GenericC
 import { Column, Paging, Table } from '@gpa-gemstone/react-table';
 import moment from 'moment';
 import * as React from 'react';
-import EditionRestrictionTooltip from '../CommonComponents/Restrictions/EditionRestrictionTooltip';
-import { DefaultSearchField } from '../CommonComponents/SearchFields';
+import EditionRestrictionTooltip from '../Common/CommonComponents/Restrictions/EditionRestrictionTooltip';
+import { DefaultSearchField } from '../Common/CommonComponents/SearchFields';
 import { OpenXDA as GlobalXDA } from '../global';
-import EditionLockModal from '../CommonComponents/Restrictions/EditionLockModal';
-import ProcessingStatus from '../CommonComponents/ProcessingStatus'
+import EditionLockModal from '../Common/CommonComponents/Restrictions/EditionLockModal';
+import ProcessingStatus from '../Common/CommonComponents/ProcessingStatus'
 
 const filterableList: Search.IField<OpenXDA.Types.DataFile>[] = [
     { isPivotField: false, key: 'FilePath', label: 'File Path', type: 'string' },

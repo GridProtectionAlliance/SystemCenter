@@ -33,6 +33,8 @@ import store, { SystemCenterSettingSlice } from './Store/Store';
 import { useAppDispatch, useAppSelector } from './hooks';
 import ApplicationCategory from './ApplicationCategory/ApplicationCategory';
 import { Fetch as UserSettingsFetch, SelectRoles } from './Store/UserSettings';
+import { SCUrl } from './constants'
+import { GetPagePath } from './Common/HelperFunctions'
 import Matcher from './Matcher';
 
 declare var homePath: string;
@@ -84,60 +86,60 @@ const SystemCenter: React.FunctionComponent = (props: {}) => {
                             <h5 style={{ alignSelf: 'center'}}>System Center</h5>
                         </Section>
                         <Section Label={"MONITORS AND ASSETS"} Style={{ marginLeft: "10px" }}>
-                            <Page Name={"index.cshtml?name=Meters"} Label={"Meters"}
-                                OtherActivePages={["index.cshtml?name=Meter", "index.cshtml?name=ConfigurationHistory", "index.cshtml?name=NewMeterWizard"]} />
-                            <Page Name={"index.cshtml?name=Locations"} Label={"Substations"} OtherActivePages={["index.cshtml?name=Location"]} />
-                            <Page Name={"index.cshtml?name=Assets"} Label={"Assets"} OtherActivePages={["index.cshtml?name=Asset&"]} />
-                            <Page Name={"index.cshtml?name=LineSegments"} Label={"Line Segments"} OtherActivePages={["index.cshtml?name=LineSegment"]} />
-                            <Page Name={"index.cshtml?name=AssetGroups"} Label={"Asset Groups"} OtherActivePages={["index.cshtml?name=AssetGroup"]} />
-                            <Page Name={"index.cshtml?name=PQViewCustomers"} Label={"Customers"} OtherActivePages={["index.cshtml?name=Customer"]} />
-                            <Page Name={"index.cshtml?name=DeviceHealthReport"} Label={"Device Health Report"} OtherActivePages={["index.cshtml?name=DeviceIssuesPage"]} />
+                            <Page Name={GetPagePath(SCUrl.Meters)} Label={"Meters"}
+                                OtherActivePages={[GetPagePath(SCUrl.Meter), GetPagePath(SCUrl.ConfigurationHistory), GetPagePath(SCUrl.NewMeterWizard)]} />
+                            <Page Name={GetPagePath(SCUrl.Locations)} Label={"Substations"} OtherActivePages={[GetPagePath(SCUrl.Location)]} />
+                            <Page Name={GetPagePath(SCUrl.Assets)} Label={"Assets"} OtherActivePages={[GetPagePath(SCUrl.Asset) + "&"]} /> {/** ampersand prevents it from matching asset group pages. */ }
+                            <Page Name={GetPagePath(SCUrl.LineSegments)} Label={"Line Segments"} OtherActivePages={[GetPagePath(SCUrl.LineSegment)]} />
+                            <Page Name={GetPagePath(SCUrl.AssetGroups)} Label={"Asset Groups"} OtherActivePages={[GetPagePath(SCUrl.AssetGroup)]} />
+                            <Page Name={GetPagePath(SCUrl.Customers)} Label={"Customers"} OtherActivePages={[GetPagePath(SCUrl.Customer)]} />
+                            <Page Name={GetPagePath(SCUrl.DeviceHealthReport)} Label={"Device Health Report"} OtherActivePages={[GetPagePath(SCUrl.DeviceIssues), GetPagePath(SCUrl.DeviceContacts)]} />
                         </Section>
                         <Section Label={"FILE PROCESSING"} Style={{ marginLeft: "10px" }} RequiredRoles={["Administrator", "Engineer"]}>
-                            <Page Name={"index.cshtml?name=DataFiles"} Label={"Data Files"} OtherActivePages={["index.cshtml?name=DataOperationsFailures"]} />
-                            <Page Name={"index.cshtml?name=DataOperations&System=OpenXDA"} Label={"Data Operations"} />
-                            <Page Name={"index.cshtml?name=DataReaders&System=OpenXDA"} Label={"Data Readers"} />
-                            <Page Name={"index.cshtml?name=MATLABAnalytics"} Label={"MATLAB Analytics"} />
-                            <Page Name={"index.cshtml?name=DBCleanup"} Label={"Database Cleanup"} />
+                            <Page Name={GetPagePath(SCUrl.DataFiles)} Label={"Data Files"} OtherActivePages={[GetPagePath(SCUrl.DataOperationFailures)]} />
+                            <Page Name={GetPagePath(SCUrl.DataOperations)} Label={"Data Operations"} />
+                            <Page Name={GetPagePath(SCUrl.DataReaders)} Label={"Data Readers"} />
+                            <Page Name={GetPagePath(SCUrl.MATLABAnalytics)} Label={"MATLAB Analytics"} OtherActivePages={[GetPagePath(SCUrl.MATLABAnalytic)]} />
+                            <Page Name={GetPagePath(SCUrl.DatabaseCleanup)} Label={"Database Cleanup"} />
                         </Section>
                         <Section Label={"EXTERNAL LINKS"} Style={{ marginLeft: "10px" }} RequiredRoles={["Administrator", "Engineer"]}>
-                            <Page Name={"index.cshtml?name=RemoteXDAInstanceMain"} Label={"Remote openXDA Instances"} OtherActivePages={["index.cshtml?name=RemoteXDAInstance"]} />
-                            <Page Name={"index.cshtml?name=ByExternalDB"} Label={"External Databases"} OtherActivePages={["index.cshtml?name=ExternalDB"]} />
-                            <Page Name={"index.cshtml?name=ByExternalTable"} Label={"External Tables"} OtherActivePages={["index.cshtml?name=ExternalTable"]} />
+                            <Page Name={GetPagePath(SCUrl.RemoteXDAInstances)} Label={"Remote openXDA Instances"} OtherActivePages={[GetPagePath(SCUrl.RemoteXDAInstance)]} />
+                            <Page Name={GetPagePath(SCUrl.ExternalDatabases)} Label={"External Databases"} OtherActivePages={[GetPagePath(SCUrl.ExternalDatabase)]} />
+                            <Page Name={GetPagePath(SCUrl.ExternalTables)} Label={"External Tables"} OtherActivePages={[GetPagePath(SCUrl.ExternalTable)]} />
                         </Section>
                         <Section Label={"UI CONFIGURATION"} Style={{ marginLeft: "10px" }} RequiredRoles={["Administrator"]}>
-                            <Page Name={"index.cshtml?name=EventType"} Label={"Event Types"} />
-                            <Page Name={"index.cshtml?name=ValueLists"} Label={"Value Lists"} OtherActivePages={["index.cshtml?name=ValueListGroup"]} />
-                            <Page Name={"index.cshtml?name=ChannelGroups"} Label={"Channel Groups"} OtherActivePages={["index.cshtml?name=ChannelGroup"]} />
-                            <Page Name={"index.cshtml?name=SEBrowserTabs"} Label={"PQ Browser Tabs"} OtherActivePages={["index.cshtml?name=SEBrowserTab"]} />
-                            <Page Name={"index.cshtml?name=SEBrowserWidget"} Label={"PQ Browser Widgets"} />
-                            <Page Name={"index.cshtml?name=PQDigestHomePage"} Label={"PQ Digest Home"} />
-                            <Page Name={"index.cshtml?name=PQDigestWidget"} Label={"PQ Digest Widgets"} />
-                            <Page Name={"index.cshtml?name=MagDurCurves"} Label={"MagDur Curves"} />
-                            <Page Name={"index.cshtml?name=EventTags"} Label={"Event Tags"} />
-                            <Page Name={"index.cshtml?name=ByApplicationCategory"} Label={"Application Categories"} OtherActivePages={["index.cshtml?name=ApplicationCategory"]} />
+                            <Page Name={GetPagePath(SCUrl.EventTypes)} Label={"Event Types"} />
+                            <Page Name={GetPagePath(SCUrl.ValueLists)} Label={"Value Lists"} OtherActivePages={[GetPagePath(SCUrl.ValueList)]} />
+                            <Page Name={GetPagePath(SCUrl.ChannelGroups)} Label={"Channel Groups"} OtherActivePages={[GetPagePath(SCUrl.ChannelGroup)]} />
+                            <Page Name={GetPagePath(SCUrl.PQBrowserTabs)} Label={"PQ Browser Tabs"} OtherActivePages={[GetPagePath(SCUrl.PQBrowserTab)]} />
+                            <Page Name={GetPagePath(SCUrl.PQBrowserWidgets)} Label={"PQ Browser Widgets"} />
+                            <Page Name={GetPagePath(SCUrl.PQBrowserDigest)} Label={"PQ Digest Home"} />
+                            <Page Name={GetPagePath(SCUrl.PQBrowserDigestWidgets)} Label={"PQ Digest Widgets"} />
+                            <Page Name={GetPagePath(SCUrl.MagDurCurves)} Label={"MagDur Curves"} />
+                            <Page Name={GetPagePath(SCUrl.EventTags)} Label={"Event Tags"} />
+                            <Page Name={GetPagePath(SCUrl.ApplicationCategories)} Label={"Application Categories"} OtherActivePages={[GetPagePath(SCUrl.ApplicationCategory)]} />
                         </Section>
                         <Section Label={"SYSTEM SETTINGS"} Style={{ marginLeft: "10px" }} RequiredRoles={["Administrator"]}>
-                            <Page Name={"index.cshtml?name=AppHost"} Label={"Nodes"} />
-                            <Page Name={"index.cshtml?name=TaskRunners"} Label={"Task Runners"} />
-                            <Page Name={"index.cshtml?name=Settings&System=SystemCenter"} Label={"System Center"} />
-                            <Page Name={"index.cshtml?name=Settings&System=OpenXDA"} Label={"openXDA"} />
-                            <Page Name={"index.cshtml?name=Settings&System=SEBrowser"} Label={"PQ Browser"} />
-                            <Page Name={"index.cshtml?name=Settings&System=OpenSEE"} Label={"openSEE"} />
-                            <Page Name={"index.cshtml?name=Settings&System=MiMD"} Label={"miMD"} />
-                            <Page Name={"index.cshtml?name=Settings&System=PQDigest"} Label={"PQ Digest"} />
-                            <Page Name={"index.cshtml?name=ByAdditionalField"} Label={"Additional Fields"} />
+                            <Page Name={GetPagePath(SCUrl.Nodes)} Label={"Nodes"} />
+                            <Page Name={GetPagePath(SCUrl.TaskRunners)} Label={"Task Runners"} OtherActivePages={[GetPagePath(SCUrl.TaskRunner)]} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=SystemCenter"} Label={"System Center"} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=OpenXDA"} Label={"openXDA"} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=SEBrowser"} Label={"PQ Browser"} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=OpenSEE"} Label={"openSEE"} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=MiMD"} Label={"miMD"} />
+                            <Page Name={GetPagePath(SCUrl.Settings) + "&System=PQDigest"} Label={"PQ Digest"} />
+                            <Page Name={GetPagePath(SCUrl.AdditionalFields)} Label={"Additional Fields"} />
                         </Section>
                         <Section Label={"ACCESS"} Style={{ marginLeft: "10px" }} RequiredRoles={["Administrator"]}>
-                            <Page Name={"index.cshtml?name=UserStatistics"} Label={"User Statistics"} />
-                            <Page Name={"index.cshtml?name=ApplicationNodes"} Label={"SSO Applications"} />
-                            <Page Name={"index.cshtml?name=APIAccessKey"} Label={"API Keys"} />
-                            <Page Name={"index.cshtml?name=Users"} Label={"Users"} OtherActivePages={["index.cshtml?name=User&"]} />
-                            <Page Name={"index.cshtml?name=Groups"} Label={"User Groups"} OtherActivePages={["index.cshtml?name=Group"]} />
+                            <Page Name={GetPagePath(SCUrl.UserStatistics) } Label={"User Statistics"} />
+                            <Page Name={GetPagePath(SCUrl.SSOApplications)} Label={"SSO Applications"} />
+                            <Page Name={GetPagePath(SCUrl.APIKeys)} Label={"API Keys"} />
+                            <Page Name={GetPagePath(SCUrl.Users)} Label={"Users"} OtherActivePages={[GetPagePath(SCUrl.User) + '&']} /> {/** see 'asset details' from ampersand purpose.  */}
+                            <Page Name={GetPagePath(SCUrl.UserGroups)} Label={"User Groups"} OtherActivePages={[GetPagePath(SCUrl.UserGroup)]} />
                         </Section>
                         <div className="col" style={{ width: '100%', height: '100%', padding: '0 0 0 0', overflow: 'hidden' }}>
                             <Routes>
-                                <Route index element={<Navigate to={`${homePath}index.cshtml?name=Meters`} />} />
+                                <Route index element={<Navigate to={`${homePath}${GetPagePath(SCUrl.Meters)}`} />} />
                                 <Route path="/index.cshtml" element={<Matcher />} />
                             </Routes>
                         </div>

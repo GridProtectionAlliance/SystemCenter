@@ -28,11 +28,11 @@ import { Column } from '@gpa-gemstone/react-table'
 import { Modal, Search, GenericController, SearchBar } from '@gpa-gemstone/react-interactive';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { BlankRemoteXDAMeter, RemoteMeterForm } from './RemoteMeterForm';
-import GenericRelation from '../CommonComponents/GenericRelation';
+import GenericRelation from '../Common/CommonComponents/GenericRelation';
 import { SystemCenter as SC } from '../global';
-import ControllerSelectPopup from '../CommonComponents/ControllerSelectPopup'
+import ControllerSelectPopup from '../Common/CommonComponents/ControllerSelectPopup'
 import { SelectRoles } from '../Store/UserSettings';
-import { OperationResult } from '../CommonComponents/ResultAlert';
+import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 import { useAppSelector } from '../hooks';
 import moment from 'moment';
 
