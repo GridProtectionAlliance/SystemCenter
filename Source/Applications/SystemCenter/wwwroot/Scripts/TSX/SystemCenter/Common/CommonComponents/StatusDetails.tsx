@@ -21,7 +21,7 @@
 //
 //******************************************************************************************************
 import * as React from 'react'
-import { SystemCenter } from '../global'
+import { SystemCenter } from '../../global'
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols'
 import { GetStatusSymbol, GetStatusItemAlertClass } from './StatusItem'
 

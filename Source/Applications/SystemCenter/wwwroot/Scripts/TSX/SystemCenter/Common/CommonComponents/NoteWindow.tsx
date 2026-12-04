@@ -27,9 +27,9 @@ import { OpenXDA } from '@gpa-gemstone/application-typings'
 import { Note } from '@gpa-gemstone/common-pages'
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols'
 import { MultiCheckBoxSelect, Select, TextArea, ToolTip } from '@gpa-gemstone/react-forms'
-import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice, UserNoteSlice } from '../Store/Store';
-import { SelectRoles } from '../Store/UserSettings';
-import { useAppDispatch, useAppSelector } from '../hooks';
+import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice, UserNoteSlice } from '../../Store/Store';
+import { SelectRoles } from '../../Store/UserSettings';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 
 declare var homePath: string;
 

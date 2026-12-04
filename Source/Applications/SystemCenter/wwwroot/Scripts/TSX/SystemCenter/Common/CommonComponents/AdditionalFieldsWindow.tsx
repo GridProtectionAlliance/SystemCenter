@@ -25,15 +25,15 @@ import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { ToolTip } from '@gpa-gemstone/react-forms';
 import { ServerErrorIcon } from '@gpa-gemstone/react-interactive';
 import * as React from 'react';
-import { OpenXDA as LocalXDA } from '../global';
+import { OpenXDA as LocalXDA } from '../../global';
 import AdditionalFieldsTable from './AdditionalFieldsTable';
 import { Application, SystemCenter } from '@gpa-gemstone/application-typings';
-import { SelectRoles } from '../Store/UserSettings';
-import { useAppDispatch, useAppSelector } from '../hooks';
+import { SelectRoles } from '../../Store/UserSettings';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import _ from 'lodash';
-import { AssetAttributes } from '../AssetAttribute/Asset';
+import { AssetAttributes } from '../../AssetAttribute/Asset';
 import { IsInteger } from '@gpa-gemstone/helper-functions';
-import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice } from '../Store/Store';
+import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice } from '../../Store/Store';
 
 declare var homePath: string;
 
