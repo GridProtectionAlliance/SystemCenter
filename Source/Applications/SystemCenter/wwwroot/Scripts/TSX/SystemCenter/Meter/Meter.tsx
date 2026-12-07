@@ -30,9 +30,23 @@ import { IRecordTabs } from '../Common/CommonComponents/GenericRecord';
 import { OpenXDA, Application } from '@gpa-gemstone/application-typings';
 import { GetAPI, GetURL } from '../Common/HelperFunctions';
 import { API, SCUrl } from '../constants'
+import MeterMaintenanceWindow from '../Meter/MeterMaintenance';
+import AssetGroupRelation from '../AssetGroups/AssetGroupRelation';
+import CustomerRelation from '../Customer/CustomerRelation';
+import MeterConfigurationHistoryWindow from './MeterConfigurationHistory';
+import MeterEventChannelWindow from '../Meter/MeterEventChannel';
+import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
+import ChannelScalingWindow from './ChannelScaling/ChannelScalingWindow';
+import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 
 type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
 
+const Tabs = [
+    { Id: "notes", Label: "Notes" },
+    { Id: "additionalFields", Label: "Additional Fields" },
+    { Id: "substation", Label: "Substations" },
+    { Id: "assets", Label: "Assets" },
+];
 
 const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
     MainRecordTab: {
@@ -40,7 +54,16 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
         Id: "meterInfo",
         Content: (_, record, setRecord) => <MeterInfoWindow Meter={record} StateSetter={setRecord} />
     },
-    RelationTabs: []
+    RelationTabs: [
+        { Label: "AdditionalFields", Id: "additionalFields", Content: (record) => <AdditionalFieldsWindow ID={record.ID} Type='Meter' Tab={"additionalFields"} /> }, 
+        { Label: "Event Channels", Id: "eventChannels", Content: (record) => <MeterEventChannelWindow Meter={record} IsVisible={true} /> }, 
+        { Label: "Trend Channels", Id: "trendChannels", Content: (record) => <MeterTrendChannelWindow Meter={record} IsVisible={true} /> }, 
+        { Label: "Channel Scaling", Id: "channelScaling", Content: (record) => <ChannelScalingWindow Meter={record} IsVisible={true} /> }, 
+        { Label: "Configuration History", Id: "configurationHistory", Content: (record) => <MeterConfigurationHistoryWindow Meter={record} /> }, 
+        { Label: "Maintenance", Id: "maintenance", Content: (record) => <MeterMaintenanceWindow Meter={record} /> },
+        { Label: "Asset Groups", Id: "assetGroups", Content: (record, opRes, setOpRes) => <AssetGroupRelation Record={record} OperationResults={opRes} SetOperationResults={setOpRes} ParentType={'Meter'} /> },
+        { Label: "Customers", Id: "customers", Content: (record, opRes, setOpRes) => <CustomerRelation Record={record} OperationResults={opRes} SetOperationResults={setOpRes} ParentType={'Meter'} /> }
+    ]
 }
 
 interface IProps { Roles: Array<Application.Types.SecurityRoleName>, ID: number, Tab: Tab }
@@ -52,7 +75,7 @@ const Meter = ({Roles, ID}: IProps) => {
             RecordType={'Meter'}
             DefaultSort={'Name'}
             DefaultTab={'meterInfo'}
-            GetOnePath={`${GetAPI(API.Meter)}/One`}
+            GetOnePath={`${GetAPI(API.Meter)}/One/`}
             TabLocalStorage={'Meter.Tab'}
             ControllerPath={GetAPI(API.Meter)}
             Redirect={GetURL(SCUrl.Meters)}
