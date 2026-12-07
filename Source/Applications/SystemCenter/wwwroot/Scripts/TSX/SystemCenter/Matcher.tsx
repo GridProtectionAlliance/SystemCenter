@@ -101,7 +101,7 @@ const Matcher: React.FunctionComponent = (props: {}) => {
 
     const routedComponent = React.useMemo(() => {
         if (params['name'] == SCUrl.Meter)
-            return <Meter MeterID={parseInt(params.MeterID as string)} Tab={params.Tab as any} />
+            return <Meter ID={parseInt(params.MeterID as string)} Roles={roles} Tab={params.Tab as any} />
         else if (params['name'] == SCUrl.NewMeterWizard)
             return <NewMeterWizard IsEngineer={roles.indexOf('Administrator') >= 0 || roles.indexOf('Engineer') >= 0} />
         else if (params['name'] == SCUrl.ConfigurationHistory)
