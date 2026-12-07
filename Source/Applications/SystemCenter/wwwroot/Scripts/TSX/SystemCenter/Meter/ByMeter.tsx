@@ -22,217 +22,87 @@
 //******************************************************************************************************
 
 import * as React from 'react';
-import { Table, Column } from '@gpa-gemstone/react-table';
 import * as _ from 'lodash';
 import { Application, SystemCenter } from '@gpa-gemstone/application-typings';
 import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
-import { Search, Modal, LoadingScreen } from '@gpa-gemstone/react-interactive';
-import { DefaultSearch } from '@gpa-gemstone/common-pages';
-import { ByMeterSlice } from '../Store/Store';
-import { useAppDispatch, useAppSelector } from '../hooks';
+import { Modal } from '@gpa-gemstone/react-interactive';
 import { useNavigate } from "react-router-dom";
-import { Paging } from '@gpa-gemstone/react-table';
-import { SCUrl } from '../constants';
-import { GetURL } from '../Common/HelperFunctions';
+import { SCUrl, API } from '../constants';
+import { GetURL, GetAPI } from '../Common/HelperFunctions'; 
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SystemCenter as SC } from '../global';
 
 declare var homePath: string;
 
+const Columns: SC.IByCol<SystemCenter.Types.DetailedMeter>[] = [
+    { Field: "Name", Label: "Name", Type: "string" },
+    { Field: "AssetKey", Label: "Key", Type: "string" },
+    { Field: "Location", Label: "Substation", Type: "string" },
+    { Field: "MappedAssets", Label: "Assets", Type: "number" },
+    { Field: "Make", Label: "Make", Type: "string" },
+    { Field: "Model", Label: "Model", Type: "string" }
+]
+
 const ByMeter: Application.Types.iByComponent = (props) => {
-    let navigate = useNavigate();
-    const dispatch = useAppDispatch();
-
-    const data = useAppSelector(ByMeterSlice.SearchResults);
-    const [ascending, setAscending] = React.useState<boolean>(true);
-    const [sortKey, setSortKey] = React.useState<keyof SystemCenter.Types.DetailedMeter>("Name");
-
-    const cState = useAppSelector(ByMeterSlice.PagedStatus);
-    const allPages = useAppSelector(ByMeterSlice.TotalPages);
-    const currentPage = useAppSelector(ByMeterSlice.CurrentPage);
-    const [page, setPage] = React.useState<number>(currentPage);
-
+    const navigate = useNavigate();
     const [showEXTModal, setShowExtModal] = React.useState<boolean>(false);
-    const extDbUpdateAll = React.useRef<() => (() => void)>(undefined);
 
-    React.useEffect(() => {
-        dispatch(ByMeterSlice.PagedSearch({ sortField: sortKey, ascending, page }));
-    }, [sortKey, ascending, page]);
-
-    React.useEffect(() => {
-        if (cState === 'uninitiated' || cState === 'changed')
-            dispatch(ByMeterSlice.PagedSearch({ sortField: sortKey, ascending, page }));
-    }, [cState]);
-
-    function handleSelect(item) {
-        const params = new URLSearchParams({ MeterID: item.row.ID.toString() });
-        navigate(GetURL(SCUrl.Meter, params));
-    }
     function goNewMeterWizard() {
         navigate(GetURL(SCUrl.NewMeterWizard));
     }
 
-    function getAdditionalFields(setFields) {
-
-        let handle = $.ajax({
-            type: "GET",
-            url: `${homePath}api/SystemCenter/AdditionalFieldView/ParentTable/Meter/FieldName/0`,
-            contentType: "application/json; charset=utf-8",
-            cache: false,
-            async: true
-        });
-
-        function ConvertType(type: string) {
-            if (type == 'string' || type == 'integer' || type == 'number' || type == 'datetime' || type == 'boolean')
-                return { type: type }
-            return {
-                type: 'enum', enum: [{ Label: type, Value: type }]
-            }
-        }
-
-        handle.done((d: Array<SystemCenter.Types.AdditionalFieldView>) => {
-            let ordered = _.orderBy(d.filter(item => item.Searchable).map(item => (
-                { label: `[AF${item.ExternalDB != undefined ? " " + item.ExternalDB : ''}] ${item.FieldName}`, key: item.FieldName, ...ConvertType(item.Type), isPivotField: true } as Search.IField<SystemCenter.Types.DetailedMeter>
-            )), ['label'], ["asc"]);
-            setFields(ordered)
-        });
-
-        return () => {
-            if (handle != null && handle.abort == null) {
-                handle.abort()
-            };
-        };
-    }
-
-    function getEnum(setOptions, field) {
-        let handle = null;
-        if (field.type != 'enum' || field.enum == undefined || field.enum.length != 1)
-            return () => { };
-
-        handle = $.ajax({
-            type: "GET",
-            url: `${homePath}api/ValueList/Group/${field.enum[0].Value}`,
-            contentType: "application/json; charset=utf-8",
-            dataType: 'json',
-            cache: true,
-            async: true
-        });
-
-        handle.done(d => setOptions(d.map(item => ({ Value: item.ID, Label: item.Value }))))
-        return () => {
-            if (handle != null && handle.abort == null)
-                handle.abort();
-        }
+    function handleSelect(item) {
+        navigate(GetURL(SCUrl.Meter, new URLSearchParams({ MeterID: item.row.ID.toString() })));
     }
 
     return (
-        <div style={{ width: '100%', height: '100%' }}>
-            <LoadingScreen Show={cState === 'loading'} />
-            <div className="container-fluid d-flex h-100 flex-column">
-                <div className="row">
-                     <DefaultSearch.Meter Slice={ByMeterSlice} GetEnum={getEnum} GetAddlFields={getAdditionalFields} StorageID="MetersFilter">
-                        <li className="nav-item" style={{ width: '15%', paddingRight: 10 }}>
-                            <fieldset className="border" style={{ padding: '10px', height: '100%' }}>
-                                <legend className="w-auto" style={{ fontSize: 'large' }}>Wizards:</legend>
-                                <button className="btn btn-info btn-block" data-tooltip onClick={goNewMeterWizard} hidden={props.Roles.indexOf('Administrator') < 0 && props.Roles.indexOf('Transmission SME') < 0}>New Meter</button>
-                            </fieldset>
-                        </li>
-                        <li className="nav-item" style={{ width: '20%', paddingRight: 10 }}>
-                            <fieldset className="border" style={{ padding: '10px', height: '100%' }}>
-                                <legend className="w-auto" style={{ fontSize: 'large' }}>Actions:</legend>
-                                <form>
-                                    <div className="form-group">
-                                        <button className="btn btn-info btn-block" hidden={props.Roles.indexOf('Administrator') < 0 && props.Roles.indexOf('Transmission SME') < 0}
-                                            onClick={(event) => { event.preventDefault(); setShowExtModal(true); }}>External Database</button>
-                                    </div>
-                                </form>
-                            </fieldset>
-                        </li>
-                    </DefaultSearch.Meter>
-                </div>
-                <div className="row" style={{ flex: 1, overflow: 'hidden' }}>
-                    <Table<SystemCenter.Types.DetailedMeter>
-                        TableClass="table table-hover"
-                        Data={data}
-                        SortKey={sortKey}
-                        Ascending={ascending}
-                        OnSort={(d) => {
-                            if (d.colKey === sortKey)
-                                setAscending(a => !a);
-                            else {
-                                setAscending(true);
-                                setSortKey(d.colField);
-                            }
-                        }}
-                        OnClick={handleSelect}
-                        TableStyle={{ height: '100%'  }}
-                        TheadStyle={{ fontSize: 'smaller' }}
-                        RowStyle={{ fontSize: 'smaller' }}
-                        Selected={(item) => false}
-                        KeySelector={(item) => item.ID}
-                    >
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'Name'}
-                            AllowSort={true}
-                            Field={'Name'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Name
-                        </Column>
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'AssetKey'}
-                            AllowSort={true}
-                            Field={'AssetKey'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Key
-                        </Column>
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'Location'}
-                            AllowSort={true}
-                            Field={'Location'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Substation
-                        </Column>
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'MappedAssets'}
-                            AllowSort={true}
-                            Field={'MappedAssets'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Assets
-                        </Column>
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'Make'}
-                            AllowSort={true}
-                            Field={'Make'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Make
-                        </Column>
-                        <Column<SystemCenter.Types.DetailedMeter>
-                            Key={'Model'}
-                            AllowSort={true}
-                            Field={'Model'}
-                            HeaderStyle={{ width: 'auto' }}
-                            RowStyle={{ width: 'auto' }}
-                        > Model
-                        </Column>
-                    </Table>
-                </div>
-                <div className="row">
-                    <div className="col">
-                        <Paging Current={page + 1} Total={allPages} SetPage={(p) => setPage(p - 1)} />
-                    </div>
-                </div>
-            </div>
+        <GenericByPage<SystemCenter.Types.DetailedMeter>
+            Columns={Columns}
+            ControllerPath={GetAPI(API.ByMeter)}
+            OnClick={handleSelect}
+            DefaultSearchAscending={true}
+            DefaultSearchKey={'Name'}
+            DefaultSortKey={'Name'}
+            PagingID={'ByMeters'}
+            QueryAdditionalFields={getAdditionalFields}
+        >
+            <li className="nav-item" style={{ width: '15%', paddingRight: 10 }}>
+                <fieldset className="border" style={{ padding: '10px', height: '100%' }}>
+                    <legend className="w-auto" style={{ fontSize: 'large' }}>Wizards:</legend>
+                    <button className="btn btn-info btn-block" data-tooltip onClick={goNewMeterWizard} hidden={props.Roles.indexOf('Administrator') < 0 && props.Roles.indexOf('Transmission SME') < 0}>New Meter</button>
+                </fieldset>
+            </li>
+            <li className="nav-item" style={{ width: '20%', paddingRight: 10 }}>
+                <fieldset className="border" style={{ padding: '10px', height: '100%' }}>
+                    <legend className="w-auto" style={{ fontSize: 'large' }}>Actions:</legend>
+                    <form>
+                        <div className="form-group">
+                            <button className="btn btn-info btn-block" hidden={props.Roles.indexOf('Administrator') < 0 && props.Roles.indexOf('Transmission SME') < 0}
+                                onClick={(event) => { event.preventDefault(); setShowExtModal(true); }}>External Database</button>
+                        </div>
+                    </form>
+                </fieldset>
+            </li>
+
             <Modal Show={showEXTModal} Size={'xlg'} Title={'Meter External Database Fields'}
-                ShowCancel={false} ShowX={true} ShowConfirm={false}  CallBack={(c) => {
+                ShowCancel={false} ShowX={true} ShowConfirm={false} CallBack={(c) => {
                     if (!c) setShowExtModal(false);
                 }}>
-                <ExternalDBUpdate Type='Meter'/>
+                <ExternalDBUpdate Type='Meter' />
             </Modal>
-        </div>
+        </GenericByPage>
     )
 }
 
 export default ByMeter;
+
+function getAdditionalFields() {
+    return $.ajax({
+        type: "GET",
+        url: `${homePath}api/SystemCenter/AdditionalFieldView/ParentTable/Meter/FieldName/0`,
+        contentType: "application/json; charset=utf-8",
+        cache: false,
+        async: true
+    });
+
+}

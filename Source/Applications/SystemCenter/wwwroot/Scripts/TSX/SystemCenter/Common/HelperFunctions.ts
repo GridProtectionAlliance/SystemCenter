@@ -21,9 +21,12 @@
 //
 //******************************************************************************************************
 
-import { Base } from '../constants'
+import { URLBase, APIBase } from '../constants'
 
 declare var homePath: string;
 
-export const GetURL = (page: string, urlParams?: URLSearchParams) => homePath + Base + page + (urlParams ? '&' + urlParams.toString() : "");
-export const GetPagePath = (page: string) => Base + page;
+export const GetAPI = (path: string) => homePath + "api/" + path;
+
+export const GetURL = (page: string, urlParams?: URLSearchParams) => homePath + URLBase + page + (urlParams ? '&' + urlParams.toString() : "");
+
+export const GetPagePath = (page: string) => URLBase + page;

@@ -22,12 +22,54 @@
 //       Added Tab for external Database Fields
 //
 //******************************************************************************************************
+import * as React from 'react';
 
+import GenericRecord from '../Common/CommonComponents/GenericRecord';
+import MeterInfoWindow from './MeterInfo';
+import { IRecordTabs } from '../Common/CommonComponents/GenericRecord'; 
+import { OpenXDA, Application } from '@gpa-gemstone/application-typings';
+import { GetAPI, GetURL } from '../Common/HelperFunctions';
+import { API, SCUrl } from '../constants'
+
+type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
+
+
+const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
+    MainRecordTab: {
+        Label: "Info",
+        Id: "meterInfo",
+        Content: (_, record, setRecord) => <MeterInfoWindow Meter={record} StateSetter={setRecord} />
+    },
+    RelationTabs: []
+}
+
+interface IProps { Roles: Array<Application.Types.SecurityRoleName>, ID: number, Tab: Tab }
+
+const Meter = ({Roles, ID}: IProps) => {
+    return (
+        <GenericRecord<OpenXDA.Types.Meter>
+            RecordID={ID}
+            RecordType={'Meter'}
+            DefaultSort={'Name'}
+            DefaultTab={'meterInfo'}
+            GetOnePath={`${GetAPI(API.Meter)}/One`}
+            TabLocalStorage={'Meter.Tab'}
+            ControllerPath={GetAPI(API.Meter)}
+            Redirect={GetURL(SCUrl.Meters)}
+            GetName={(item) => item?.Name ?? ''}
+            Tabs={MeterTabs}
+            HasDeletePermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
+            HasPatchPermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
+        />
+    )
+}
+
+export default Meter;
+/**
 import * as React from 'react';
 import * as _ from 'lodash';
 import MeterLocationWindow from '../Meter/MeterLocation';
 import { OpenXDA } from '@gpa-gemstone/application-typings';
-import MeterInfoWindow from './MeterInfo';
 import MeterEventChannelWindow from '../Meter/MeterEventChannel';
 import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
 import ChannelScalingWindow from './ChannelScaling/ChannelScalingWindow';
@@ -224,3 +266,4 @@ function Meter(props: IProps) {
 }
 
 export default Meter;
+ */
