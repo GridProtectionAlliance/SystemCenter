@@ -185,6 +185,7 @@ namespace SystemCenter.Controllers.OpenXDA
                             double multiplier = channel["Multiplier"].ToObject<double>();
                             string description = channel["Description"].ToString() == string.Empty ? "NULL" : "'" + channel["Description"].ToString() + "'";
                             int conPriority = channel["ConnectionPriority"].ToObject<int>();
+                            int harmonicGroup = channel["HarmonicGroup"]?.ToObject<int?>() ?? 0;
                             int trend = channel["Trend"].ToObject<bool>() ? 1 : 0;
 
                             JToken Series = channel["Series"];
@@ -220,7 +221,7 @@ namespace SystemCenter.Controllers.OpenXDA
                             {meter.ID},
                             (SELECT ID FROM MeasurementCharacteristic WHERE Name = '{measurementcharacteristic}'),
                             (SELECT ID FROM Phase WHERE Name = '{phase}'),
-                            '{name}', {adder}, {multiplier}, 0,0,{description}, 1,{conPriority}, {trend} )");
+                            '{name}', {adder}, {multiplier}, 0,{harmonicGroup},{description}, 1,{conPriority}, {trend} )");
 
                             connection.ExecuteNonQuery($@"INSERT INTO Series (ChannelID, SeriesTypeID, SourceIndexes) VALUES 
                                 ((SELECT @@Identity), (SELECT ID FROM SeriesType WHERE Name = 'Values'), '{sourceIndex}') ");
