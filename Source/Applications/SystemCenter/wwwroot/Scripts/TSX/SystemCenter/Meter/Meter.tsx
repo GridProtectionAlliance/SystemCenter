@@ -43,7 +43,10 @@ import DataMergeWindow from './Advanced/MeterDataMerge';
 import DataDeleteWindow from './Advanced/MeterDataDelete';
 import { CreateGuid } from '@gpa-gemstone/helper-functions';
 import { useNavigate } from "react-router-dom";
-import { Warning, Modal } from '@gpa-gemstone/react-interactive';
+import { Modal } from '@gpa-gemstone/react-interactive';
+import MeterAssetWindow from '../Meter/MeterAsset';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
+import MeterLocationWindow from '../Meter/MeterLocation';
 
 type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
 
@@ -61,6 +64,9 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
     },
     RelationTabs: [
         { Label: "Additional Fields", Id: "additionalFields", Content: (record) => <AdditionalFieldsWindow ID={record.ID} Type='Meter' Tab={"additionalFields"} /> },
+        { Label: "Notes", Id: 'notes', Content: (record) => <NoteWindow ID={record.ID} Type='Meter' /> },
+        { Label: "Substations", Id: "substation", Content: (record, _a, _b) => <MeterLocationWindow Meter={record} StateSetter={() => {/** */ }} /> },
+        { Label: "Assets", Id: "assets", Content: (record) => <MeterAssetWindow Meter={record} /> },
         { Label: "Event Channels", Id: "eventChannels", Content: (record) => <MeterEventChannelWindow Meter={record} IsVisible={true} /> },
         { Label: "Trend Channels", Id: "trendChannels", Content: (record) => <MeterTrendChannelWindow Meter={record} IsVisible={true} /> },
         { Label: "Channel Scaling", Id: "channelScaling", Content: (record) => <ChannelScalingWindow Meter={record} IsVisible={true} /> },
@@ -77,9 +83,7 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
 interface IProps { Roles: Array<Application.Types.SecurityRoleName>, ID: number, Tab: Tab }
 
 const Meter = ({ Roles, ID }: IProps) => {
-    const navigate = useNavigate();
     const [showAdvanced, setShowAdvanced] = React.useState<boolean>(false);
-    const [showDelete, setShowDelete] = React.useState<boolean>(false);
 
     return (
         <>
@@ -98,14 +102,14 @@ const Meter = ({ Roles, ID }: IProps) => {
                 HasPatchPermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
             />
             <div className="col" style={{ maxHeight: 50 }} hidden={Roles.indexOf('Administrator') < 0 && Roles.indexOf('Engineer') < 0}>
-                <button className="btn btn-danger pull-right" onClick={() => setShowDelete(true)}>Delete Meter</button>
+                <button className="btn btn-danger pull-right" onClick={() => {/** */ }}>Delete Meter</button>
                 <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)}>Advanced</button>
             </div>
 
             <Modal Title={'Advanced Options'} Show={showAdvanced} CallBack={() => setShowAdvanced(false)} ShowCancel={false} ShowConfirm={false} ShowX={true}>
-                <button className="btn btn-info btn-block" onClick={showDataRescueWindow}>Data Rescue</button>
-                <button className="btn btn-info btn-block" onClick={showDataMergeWindow}>Merge Data</button>
-                <button className="btn btn-danger btn-block" onClick={showDataDeleteWindow}>Delete Data</button>
+                <button className="btn btn-info btn-block" onClick={() => {/** */ }}>Data Rescue</button>
+                <button className="btn btn-info btn-block" onClick={() => {/** */ }}>Merge Data</button>
+                <button className="btn btn-danger btn-block" onClick={() => {/** */ }}>Delete Data</button>
             </Modal>
             
         </>
@@ -116,14 +120,12 @@ export default Meter;
 /**
 import * as React from 'react';
 import * as _ from 'lodash';
-import MeterLocationWindow from '../Meter/MeterLocation';
 import { OpenXDA } from '@gpa-gemstone/application-typings';
 import MeterEventChannelWindow from '../Meter/MeterEventChannel';
 import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
 import ChannelScalingWindow from './ChannelScaling/ChannelScalingWindow';
 import MeterAssetWindow from '../Meter/MeterAsset';
 import MeterMaintenanceWindow from '../Meter/MeterMaintenance';
-import NoteWindow from '../Common/CommonComponents/NoteWindow';
 import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 import MeterConfigurationHistoryWindow from './MeterConfigurationHistory';
 import { CreateGuid } from '@gpa-gemstone/helper-functions';

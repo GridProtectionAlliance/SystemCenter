@@ -24,27 +24,29 @@
 import * as React from 'react';
 import moment from 'moment';
 import { OpenXDA } from '@gpa-gemstone/application-typings'
-import { Note } from '@gpa-gemstone/common-pages'
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols'
 import { MultiCheckBoxSelect, Select, TextArea, ToolTip } from '@gpa-gemstone/react-forms'
-import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice, UserNoteSlice } from '../../Store/Store';
 import { SelectRoles } from '../../Store/UserSettings';
-import { useAppDispatch, useAppSelector } from '../../hooks';
+import { useAppSelector } from '../../hooks';
+import { GenericController } from '@gpa-gemstone/react-interactive';
+import ControllerNote from '../CommonComponents/ControllerNote';
 
 declare var homePath: string;
 
 type NoteType = 'Asset' | 'Meter' | 'Location' | 'Customer' | 'User'
 
+const NotePath = `${homePath}api/OpenXDA/Note`;
+
 interface IProps { ID: number, Type: NoteType }
 
 const NoteWindow = (props: IProps) => {
-    const dispatch = useAppDispatch();
     const [noteType, setNoteType] = React.useState<OpenXDA.Types.NoteType>({ ID: -1, Name: 'Meter', ReferenceTableName: 'Meter' });
     const [selectedTags, setSelectedTags] = React.useState<number[]>([]);
     const [noteTags, setNoteTags] = React.useState<OpenXDA.Types.NoteTag[]>([]);
     const [noteApp, setNoteApp] = React.useState<OpenXDA.Types.NoteApplication>({ ID: -1, Name: 'SystemCenter' });
     const [note, setNote] = React.useState<OpenXDA.Types.Note>({ ID: -1, ReferenceTableID: props.ID, NoteTagID: -1, NoteTypeID: -1, NoteApplicationID: -1, Timestamp: '', UserAccount: '', Note: '' });
     const [hover, setHover] = React.useState<string | null>(null)
+    const [refreshTrigger, setRefreshTrigger] = React.useState<boolean>(false);
     const notesRef = React.useRef<HTMLDivElement>(null)
     const roles = useAppSelector(SelectRoles);
 
@@ -85,10 +87,11 @@ const NoteWindow = (props: IProps) => {
     }
 
     const handleAdd = React.useCallback((d: OpenXDA.Types.Note) => {
-        const slice = getSlice(props.Type)
-        dispatch(slice.DBAction({ verb: 'POST', record: { ...d, UserAccount: undefined, Timestamp: moment().format('MM/DD/YYYY HH:mm') } }))
+        new GenericController<OpenXDA.Types.Note>(NotePath, "Timestamp", false)
+            .DBAction('POST', { ...d, UserAccount: undefined, Timestamp: moment().format('MM/DD/YYYY HH:mm') })
+            .done(() => setRefreshTrigger(val => !val))
         setNote(CreateNewNote(noteType, noteApp, noteTags, props.ID));
-    }, [props.Type, noteType, noteTags, noteApp, props.ID])
+    }, [props.Type, noteType, noteTags, noteApp, props.ID, NotePath])
 
     return (<>
         {hasPermissions() ?
@@ -166,19 +169,20 @@ const NoteWindow = (props: IProps) => {
         <div className="row d-flex flex-column" style={{ flex: 1 }} ref={notesRef}>
             <div className="col-12 h-100">
                 {selectedTags.length > 0 ?
-                    <Note
+                    <ControllerNote
                         MaxHeight={(notesRef.current?.offsetHeight ?? 0) + 200} // Note in gemstone subtracts 300 from the MaxHeight for the table height, but since we are putting nothing beneath the table, we add to offset it.
                         ReferenceTableID={props.ID}
                         NoteApplications={[noteApp]}
                         NoteTags={noteTags.filter((t) => selectedTags.find(i => i == t.ID) != null)}
-                        NoteTypes={[noteType]}
-                        NoteSlice={getSlice(props.Type) as any}
+                        NoteType={noteType}
                         AllowAdd={false}
                         Title={''}
                         AllowEdit={hasPermissions()}
                         AllowRemove={hasPermissions()}
                         ShowCard={false}
                         Filter={(n) => selectedTags.find(i => i == n.NoteTagID) != null}
+                        ControllerPath={NotePath}
+                        RefreshTrigger={refreshTrigger}
                     />
                     : <div className={'alert alert-warning'}>
                         <p>At least 1 Type must be selected.</p>
@@ -190,23 +194,6 @@ const NoteWindow = (props: IProps) => {
 }
 
 export default NoteWindow;
-
-function getSlice(type: NoteType) {
-    switch (type) {
-        case 'Asset':
-        return AssetNoteSlice;
-        case 'Meter':
-        return MeterNoteSlice;
-        case 'Location':
-        return LocationNoteSlice;
-        case 'Customer':
-        return CustomerNoteSlice;
-        case 'User':
-        return UserNoteSlice;
-        default:
-            throw new Error(`Unsupported note type: ${type}`);
-    }
-}
 
 function getNoteType(): JQuery.jqXHR<OpenXDA.Types.NoteType[]> {
     let handle = $.ajax({

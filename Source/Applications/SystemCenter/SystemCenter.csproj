@@ -618,6 +618,7 @@
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\AdditionalFieldsWindow.tsx" />
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\AlertDisplay.tsx" />
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\AppStatus.tsx" />
+    <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\ControllerNote.tsx" />
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\ControllerSelectPopup.tsx" />
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\ExtDBTaskStatusModal.tsx" />
     <TypeScriptCompile Include="wwwroot\Scripts\TSX\SystemCenter\Common\CommonComponents\ExternalDBUpdate.tsx" />
