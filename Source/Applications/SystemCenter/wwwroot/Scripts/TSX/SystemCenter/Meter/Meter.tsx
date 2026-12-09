@@ -50,6 +50,8 @@ import MeterLocationWindow from '../Meter/MeterLocation';
 
 type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
 
+type AdvancedTab = 'dataRescue' | 'dataMerge' | 'dataDelete';
+
 const Tabs = [
     { Id: "notes", Label: "Notes" },
     { Id: "substation", Label: "Substations" },
@@ -72,9 +74,6 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
         { Label: "Channel Scaling", Id: "channelScaling", Content: (record) => <ChannelScalingWindow Meter={record} IsVisible={true} /> },
         { Label: "Configuration History", Id: "configurationHistory", Content: (record) => <MeterConfigurationHistoryWindow Meter={record} /> },
         { Label: "Maintenance", Id: "maintenance", Content: (record) => <MeterMaintenanceWindow Meter={record} /> },
-        { Label: "Data Rescue", Id: "dataRescue", Content: (record, opRes, setOpRes) => <DataRescueWindow Meter={record} key={CreateGuid()} /> },
-        { Label: "Data Merge", Id: "dataMerge", Content: (record, opRes, setOpRes) => <DataMergeWindow Meter={record} key={CreateGuid()} OnMerge={() => { const navigate = useNavigate(); navigate(GetURL(SCUrl.Meters)) }} /> },
-        { Label: "Data Delete", Id: "dataDelete", Content: (record, opRes, setOpRes) => <DataDeleteWindow Meter={record} key={CreateGuid()} OnDelete={() => { const navigate = useNavigate();  navigate(GetURL(SCUrl.Meters))}} /> },
         { Label: "Asset Groups", Id: "assetGroups", Content: (record, opRes, setOpRes) => <AssetGroupRelation Record={record} OperationResults={opRes} SetOperationResults={setOpRes} ParentType={'Meter'} /> },
         { Label: "Customers", Id: "customers", Content: (record, opRes, setOpRes) => <CustomerRelation Record={record} OperationResults={opRes} SetOperationResults={setOpRes} ParentType={'Meter'} /> }
     ]
@@ -84,6 +83,19 @@ interface IProps { Roles: Array<Application.Types.SecurityRoleName>, ID: number,
 
 const Meter = ({ Roles, ID }: IProps) => {
     const [showAdvanced, setShowAdvanced] = React.useState<boolean>(false);
+    const [advancedTab, setAdvancedTab] = React.useState<AdvancedTab | null>();
+
+    const cardContentOverride: null | ((record: OpenXDA.Types.Meter) => React.ReactNode) = React.useMemo(() => {
+        if (advancedTab == null) return null;
+        switch (advancedTab) {
+            case 'dataDelete':
+                return (record: OpenXDA.Types.Meter) => <DataDeleteWindow Meter={record} key={CreateGuid()} OnDelete={() => { const navigate = useNavigate(); navigate(GetURL(SCUrl.Meters)) }} />
+            case 'dataMerge':
+                return (record: OpenXDA.Types.Meter) => <DataMergeWindow Meter={record} key={CreateGuid()} OnMerge={() => { const navigate = useNavigate(); navigate(GetURL(SCUrl.Meters)) }} />
+            case 'dataRescue':
+                return (record: OpenXDA.Types.Meter) => <DataRescueWindow Meter={record} key={CreateGuid()} />
+        }
+    }, [advancedTab])
 
     return (
         <>
@@ -100,16 +112,14 @@ const Meter = ({ Roles, ID }: IProps) => {
                 Tabs={MeterTabs}
                 HasDeletePermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
                 HasPatchPermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
-            />
-            <div className="col" style={{ maxHeight: 50 }} hidden={Roles.indexOf('Administrator') < 0 && Roles.indexOf('Engineer') < 0}>
-                <button className="btn btn-danger pull-right" onClick={() => {/** */ }}>Delete Meter</button>
-                <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)}>Advanced</button>
-            </div>
-
+                CardContentOverride={cardContentOverride}
+            >
+            <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)}>Advanced</button>
+            </GenericRecord>
             <Modal Title={'Advanced Options'} Show={showAdvanced} CallBack={() => setShowAdvanced(false)} ShowCancel={false} ShowConfirm={false} ShowX={true}>
-                <button className="btn btn-info btn-block" onClick={() => {/** */ }}>Data Rescue</button>
-                <button className="btn btn-info btn-block" onClick={() => {/** */ }}>Merge Data</button>
-                <button className="btn btn-danger btn-block" onClick={() => {/** */ }}>Delete Data</button>
+                <button className="btn btn-info btn-block" onClick={() => { setAdvancedTab('dataRescue'); setShowAdvanced(false); }}>Data Rescue</button>
+                <button className="btn btn-info btn-block" onClick={() => {setAdvancedTab('dataMerge'); setShowAdvanced(false); }}>Merge Data</button>
+                <button className="btn btn-danger btn-block" onClick={() => {setAdvancedTab('dataDelete'); setShowAdvanced(false); }}>Delete Data</button>
             </Modal>
             
         </>
@@ -117,156 +127,3 @@ const Meter = ({ Roles, ID }: IProps) => {
 }
 
 export default Meter;
-/**
-import * as React from 'react';
-import * as _ from 'lodash';
-import { OpenXDA } from '@gpa-gemstone/application-typings';
-import MeterEventChannelWindow from '../Meter/MeterEventChannel';
-import MeterTrendChannelWindow from '../Meter/MeterTrendChannel';
-import ChannelScalingWindow from './ChannelScaling/ChannelScalingWindow';
-import MeterAssetWindow from '../Meter/MeterAsset';
-import MeterMaintenanceWindow from '../Meter/MeterMaintenance';
-import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
-import MeterConfigurationHistoryWindow from './MeterConfigurationHistory';
-import { CreateGuid } from '@gpa-gemstone/helper-functions';
-import { useAppSelector } from '../hooks';
-import { SelectRoles } from '../Store/UserSettings';
-import AssetGroupRelation from '../AssetGroups/AssetGroupRelation';
-import CustomerRelation from '../Customer/CustomerRelation';
-import { OperationResult } from '../Common/CommonComponents/ResultAlert';
-
-import { SCUrl } from '../constants';
-import { GetURL } from '../Common/HelperFunctions';
- 
-declare var homePath: string;
-declare type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
-
-interface IProps { MeterID: number, Tab: Tab }
-
-function Meter(props: IProps) {
-
-    const [meter, setMeter] = React.useState<OpenXDA.Types.Meter>(null);
-    const [tab, setTab] = React.useState(getTab());
-    const [showAdvanced, setShowAdvanced] = React.useState<boolean>(false);
-    const [showDelete, setShowDelete] = React.useState<boolean>(false);
-    const [loadDelete, setLoadDelete] = React.useState<boolean>(false);
-    const [operationResults, setOperationResults] = React.useState<OperationResult[]>([]);
-
-    const roles = useAppSelector(SelectRoles);
-    
-    React.useEffect(() => {
-        let handle = getMeter();
-        handle.then((data: OpenXDA.Types.Meter) => setMeter(data));
-        return () => { if (handle != null && handle.abort != null) handle.abort(); }
-    }, [props.MeterID]);
-
-    function getTab(): Tab {
-        if (props.Tab != undefined) return props.Tab;
-        else if (localStorage.hasOwnProperty('Meter.InfoTab')) {
-            const tab = localStorage.getItem('Meter.InfoTab') as Tab;
-            localStorage.removeItem('Meter.InfoTab')
-            return tab;
-        }
-        else if (sessionStorage.hasOwnProperty('Meter.Tab'))
-            return JSON.parse(sessionStorage.getItem('Meter.Tab'));
-        else
-            return 'notes';
-    }
-
-    React.useEffect(() => {
-        const saved = getTab();
-        if (saved !== tab)
-            sessionStorage.setItem('Meter.Tab', JSON.stringify(tab));
-    }, [tab]);
-
-    function getMeter(): JQuery.jqXHR<OpenXDA.Types.Meter> {
-        if (props.MeterID == undefined) return null;
-        return $.ajax({
-            type: "GET",
-            url: `${homePath}api/OpenXDA/Meter/One/${props.MeterID}`,
-            contentType: "application/json; charset=utf-8",
-            dataType: 'json',
-            cache: false,
-            async: true
-        })
-    }
-
-    function deleteMeter(): JQuery.jqXHR {
-        setLoadDelete(true);
-        let handle = $.ajax({
-            type: "DELETE",
-            url: `${homePath}api/OpenXDA/Meter/Delete`,
-            contentType: "application/json; charset=utf-8",
-            data: JSON.stringify(meter),
-            dataType: 'json',
-            cache: true,
-            async: true
-        });
-        handle.done(() => {
-            navigate(GetURL(SCUrl.Meters));
-        })
-        handle.then((d) => setLoadDelete(false))
-        return handle;
-    }
-
-
-    if (meter == null) return null;
-
-    const Tabs = [
-        { Id: "notes", Label: "Notes" },
-        { Id: "meterInfo", Label: "Meter Info" },
-        { Id: "additionalFields", Label: "Additional Fields" },
-        { Id: "substation", Label: "Substations" },
-        { Id: "assets", Label: "Assets" },
-        { Id: "eventChannels", Label: "Event Channels" },
-        { Id: "trendChannels", Label: "Trend Channels" },
-        { Id: "channelScaling", Label: "Scale Channels" },
-        { Id: "configurationHistory", Label: "Configuration History" },
-        { Id: "maintenance", Label: "Maintenance" },
-        { Id: "assetGroups", Label: "Asset Groups" },
-        { Id: "customers", Label: "Customers" }
-    ];
-
-    return (
-        <div style={{ width: '100%', height: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            <div className="row p-2">
-                <div className="col">
-                    <h2>{meter.Name} ({meter.AssetKey})</h2>
-                </div>
-                <div className="col" style={{ maxHeight: 50 }} hidden={roles.indexOf('Administrator') < 0 && roles.indexOf('Engineer') < 0}>
-                    <button className="btn btn-danger pull-right" onClick={() => setShowDelete(true)}>Delete Meter</button>
-                    <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)}>Advanced</button>
-                </div>
-            </div>
-            <hr />
-            <TabSelector CurrentTab={tab} SetTab={(t: Tab) => { setTab(t); setOperationResults([]); }} Tabs={Tabs} />
-            {tab === 'notes' ? <NoteWindow ID={props.MeterID} Type='Meter' /> : null}
-            {tab === 'meterInfo' ? <MeterInfoWindow Meter={meter} StateSetter={(meter: OpenXDA.Types.Meter) => setMeter(meter)} /> : null}
-            {tab === 'additionalFields' ? <AdditionalFieldsWindow ID={props.MeterID} Type='Meter' Tab={tab} /> : null}
-            {tab === 'substation' ? <MeterLocationWindow Meter={meter} StateSetter={(meter: OpenXDA.Types.Meter) => setMeter(meter)} /> : null}
-            {tab === 'eventChannels' ? <MeterEventChannelWindow Meter={meter} IsVisible={tab === "eventChannels"} /> : null}
-            {tab === 'trendChannels' ? <MeterTrendChannelWindow Meter={meter} IsVisible={tab === "trendChannels"} /> : null}
-            {tab === 'channelScaling' ? <ChannelScalingWindow Meter={meter} IsVisible={tab === "channelScaling"} /> : null}
-            {tab === 'assets' ? <MeterAssetWindow Meter={meter} /> : null}
-            {tab === 'configurationHistory' ? <MeterConfigurationHistoryWindow Meter={meter} /> : null}
-            {tab === 'dataRescue' ? dataRescueWindow : null}
-            {tab === 'dataMerge' ? dataMergeWindow : null}
-            {tab === 'dataDelete' ? dataDeleteWindow : null}
-            {tab === 'maintenance' ? <MeterMaintenanceWindow Meter={meter} /> : null}
-            {tab === 'assetGroups' ? <AssetGroupRelation Record={meter} OperationResults={operationResults} SetOperationResults={setOperationResults} ParentType={'Meter'} /> : null}
-            {tab === 'customers' ? <CustomerRelation Record={meter} OperationResults={operationResults} SetOperationResults={setOperationResults} ParentType={'Meter'} /> : null}
-
-            <Modal Title={'Advanced Options'} Show={showAdvanced} CallBack={() => setShowAdvanced(false)} ShowCancel={false} ShowConfirm={false} ShowX={true}>
-                <button className="btn btn-info btn-block" onClick={showDataRescueWindow}>Data Rescue</button>
-                <button className="btn btn-info btn-block" onClick={showDataMergeWindow}>Merge Data</button>
-                <button className="btn btn-danger btn-block" onClick={showDataDeleteWindow}>Delete Data</button>
-            </Modal>
-
-            <Warning Message={'This will permanently delete this Meter and cannot be undone.'} Show={showDelete} Title={'Delete ' + (meter?.Name ?? 'Meter')} CallBack={(conf) => { if (conf) deleteMeter(); setShowDelete(false); }} />
-            <LoadingScreen Show={loadDelete} />
-        </div>
-    )
-}
-
-export default Meter;
- */

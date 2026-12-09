@@ -90,7 +90,11 @@ interface IProps<T> {
     /**
      * Defines labels for keys in record to use in user-facing messages.
      */  
-    KeyLabelDictionary?: {[K in keyof T]?: string}
+    KeyLabelDictionary?: { [K in keyof T]?: string }
+    /**
+     * Overrides the content of the card, for special "tabs"
+     */
+    CardContentOverride?: (record: T) => React.ReactNode
 }
 
 interface ITab {
@@ -148,8 +152,10 @@ function GenericRecord<T>({
     HasDeletePermission,
     HasPatchPermission,
     InitialTab,
-    KeyLabelDictionary
-}: IProps<T>) {
+    KeyLabelDictionary,
+    CardContentOverride,
+    children
+}: React.PropsWithChildren<IProps<T>>) {
     const navigate = useNavigate();
     const [tab, setTab] = React.useState<string>(() => getTab(TabLocalStorage, DefaultTab, InitialTab));
     const [showWarning, setShowWarning] = React.useState<boolean>(false);
@@ -200,12 +206,13 @@ function GenericRecord<T>({
     }, [ControllerPath, DefaultSort, selectedRecord, RecordType, HasPatchPermission])
 
     const card = React.useMemo(() => {
+        if (CardContentOverride != null) return CardContentOverride(selectedRecord);
         if (selectedRecord == null) return null
         if (tab === Tabs.MainRecordTab.Id) return Tabs.MainRecordTab.Content(originalRecord, selectedRecord, setSelectedRecord, patch, clearChanges, errors, setErrors, warnings, operationResults, setOperationResults);
         const i = Tabs.RelationTabs.findIndex(t => t.Id === tab)
         if (i < 0) return null
         return Tabs.RelationTabs[i].Content(selectedRecord, operationResults, setOperationResults);
-    }, [tab, Tabs, originalRecord, selectedRecord, setSelectedRecord, patch, clearChanges, errors, setErrors, warnings, operationResults, setOperationResults]);
+    }, [tab, Tabs, originalRecord, selectedRecord, setSelectedRecord, patch, clearChanges, errors, setErrors, warnings, operationResults, setOperationResults, CardContentOverride]);
 
     function deleteRecord() {
         if (!HasDeletePermission()) return
@@ -235,6 +242,7 @@ function GenericRecord<T>({
                     <button className={`btn btn-danger pull-right ${deleteStatus === 'loading' ? 'disabled' : ''}`} hidden={(originalRecord == null) || !HasDeletePermission()} onClick={() => { if (HasDeletePermission()) setShowWarning(true) }}>
                         {deleteStatus === 'loading' ? <ReactIcons.SpiningIcon/> : `Delete ${RecordType}`}
                     </button>
+                    {children}
                 </div>
             </div>
             <hr />
