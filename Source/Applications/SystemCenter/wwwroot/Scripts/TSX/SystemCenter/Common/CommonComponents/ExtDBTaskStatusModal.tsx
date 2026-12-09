@@ -24,7 +24,7 @@
 import * as React from 'react';
 import { Modal, Alert, StatusProgressBar } from '@gpa-gemstone/react-interactive';
 import { Application, OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
-import { SystemCenter as SC } from '../global';
+import { SystemCenter as SC } from '../../global';
 
 interface IProps {
     CallBack: () => void,

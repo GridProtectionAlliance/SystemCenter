@@ -29,7 +29,9 @@ import { SystemCenter, Application } from '@gpa-gemstone/application-typings';
 import { GenericController, Modal } from '@gpa-gemstone/react-interactive';
 import ChannelGroupForm from './ChannelGroupForm';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 const fieldCols: LocalSC.IByCol<LocalSC.ChannelGroupView>[] = [
     { Field: 'Name', Label: 'Name', Type: 'string', Width: '15%' },
@@ -50,7 +52,7 @@ const ChannelGroups: Application.Types.iByComponent = () => {
     const [refreshCount, refreshData] = React.useState<number>(0);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=ChannelGroup&GroupID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.ChannelGroup, new URLSearchParams({ GroupID: item.row.ID.toString() })));
     }
 
     return (

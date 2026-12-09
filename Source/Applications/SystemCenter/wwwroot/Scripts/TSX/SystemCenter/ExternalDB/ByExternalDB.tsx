@@ -29,7 +29,9 @@ import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { IsCron } from '@gpa-gemstone/helper-functions';
 import ExternalDBForm from './ExternalDBForm';
 import { SystemCenter as SC } from '../global';
-import GenericByPage from '../CommonComponents/GenericByPage';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 const controllerPath = `${homePath}api/SystemCenter/ExternalDatabases`
@@ -65,7 +67,7 @@ const ByExternalDB: Application.Types.iByComponent = (props) => {
     }, [record]);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=ExternalDB&ID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.ExternalDatabase, new URLSearchParams({ ID: item.row.ID.toString() })));
     }
 
     return <>

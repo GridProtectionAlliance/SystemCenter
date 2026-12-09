@@ -24,7 +24,7 @@
 import * as React from 'react';
 import * as _ from 'lodash';
 import { Application, OpenXDA, SystemCenter } from '@gpa-gemstone/application-typings';
-import AdditionalFieldsTable from '../CommonComponents/AdditionalFieldsTable';
+import AdditionalFieldsTable from '../Common/CommonComponents/AdditionalFieldsTable';
 import { IsInteger } from '@gpa-gemstone/helper-functions';
 import { useAppDispatch } from '../hooks';
 import { AssetNoteSlice, CustomerNoteSlice, LocationNoteSlice, MeterNoteSlice } from '../Store/Store';

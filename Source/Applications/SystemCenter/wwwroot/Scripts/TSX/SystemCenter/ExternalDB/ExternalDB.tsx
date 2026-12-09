@@ -30,12 +30,16 @@ import { ExternalDatabasesSlice } from '../Store/Store';
 import { LoadingScreen, Modal, TabSelector, Warning } from '@gpa-gemstone/react-interactive';
 import { Application, SystemCenter } from '@gpa-gemstone/application-typings';
 import { SystemCenter as SC } from '../global';
-import ExtDBTaskStatusModal from '../CommonComponents/ExtDBTaskStatusModal';
+import ExtDBTaskStatusModal from '../Common/CommonComponents/ExtDBTaskStatusModal';
+import { useNavigate } from 'react-router-dom';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 declare type Tab = 'info' | 'tables';
 
 export default function ExternalDB(props: { ID: number, Tab: Tab }) {
+    const navigate = useNavigate();
     const dispatch = useAppDispatch();
 
     const record = useAppSelector((state) => ExternalDatabasesSlice.Datum(state, props.ID));
@@ -71,8 +75,8 @@ export default function ExternalDB(props: { ID: number, Tab: Tab }) {
     }, [tab]);
 
     function Delete() {
-        dispatch(ExternalDatabasesSlice.DBAction({ verb: 'DELETE', record }));
-        window.location.href = homePath + 'index.cshtml?name=ByExternalDB';
+        dispatch(ExternalDatabasesSlice.DBAction({ verb: 'DELETE', record }))
+            .then(() => navigate(GetURL(SCUrl.ExternalDatabases)));
     }
 
     if (record == null) return null;

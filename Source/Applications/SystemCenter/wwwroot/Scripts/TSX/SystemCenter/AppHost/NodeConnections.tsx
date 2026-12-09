@@ -26,8 +26,8 @@
 
 import * as React from 'react'
 import { SystemCenter as SC } from '../global'
-import StatusGroup from '../CommonComponents/StatusGroup'
-import StatusItem from '../CommonComponents/StatusItem'
+import StatusGroup from '../Common/CommonComponents/StatusGroup'
+import StatusItem from '../Common/CommonComponents/StatusItem'
 
 const NodeConnections = (props: { ApplicationName: string, ApplicationType: SC.ApplicationType, Properties: { Name: string, Value: string }[] }) => {
     const [hoveredItem, setHoveredItem] = React.useState<string>(null)

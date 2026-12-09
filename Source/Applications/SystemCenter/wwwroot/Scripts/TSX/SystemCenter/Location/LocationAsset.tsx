@@ -42,6 +42,8 @@ import GenerationAttributes from '../AssetAttribute/Generation';
 import StationAuxAttributes from '../AssetAttribute/StationAux';
 import StationBatteryAttributes from '../AssetAttribute/StationBattery';
 import { SelectRoles } from '../Store/UserSettings';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 const PagingID = 'LocationAssetPage';
@@ -217,7 +219,7 @@ function LocationAssetWindow(props: { Location: OpenXDA.Types.Location }): JSX.E
     }
 
     function handleSelect(item) {
-            navigate(`${homePath}index.cshtml?name=Asset&AssetID=${item.row.ID}`);
+            navigate(GetURL(SCUrl.Asset, new URLSearchParams({ AssetID: item.row.ID.toString() })));
     }
 
     function GetDifferentAsset(assetID: number) {

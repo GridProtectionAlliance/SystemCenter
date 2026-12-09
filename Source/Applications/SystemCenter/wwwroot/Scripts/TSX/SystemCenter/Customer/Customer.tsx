@@ -23,8 +23,8 @@
 
 import * as React from 'react';
 import * as _ from 'lodash';
-import NoteWindow from '../CommonComponents/NoteWindow';
-import AdditionalFieldsWindow from '../CommonComponents/AdditionalFieldsWindow';
+import NoteWindow from '../Common/CommonComponents/NoteWindow';
+import AdditionalFieldsWindow from '../Common/CommonComponents/AdditionalFieldsWindow';
 import CustomerInfo from './CustomerInfo';
 import CustomerMeterWindow from './CustomerMeter';
 import { useAppSelector, useAppDispatch } from '../hooks';
@@ -34,6 +34,9 @@ import { Application, OpenXDA } from '@gpa-gemstone/application-typings'
 import MDMKeys from './MDMKeys';
 import CustomerAssetWindow from './CustomerAsset';
 import { SelectRoles } from '../Store/UserSettings';
+import { useNavigate } from 'react-router-dom';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 declare type Tab = 'info' | 'notes' | 'additionalFields' | 'meters' | 'assets' | 'mdm'
@@ -50,6 +53,7 @@ const Tabs = [
 ]
 
 export default function Customer(props: IProps) {
+    const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const [tab, setTab] = React.useState(getTab());
     const customer = useAppSelector((state) => CustomerSlice.Datum(state, props.CustomerID)) as OpenXDA.Types.Customer;
@@ -79,8 +83,8 @@ export default function Customer(props: IProps) {
     function deleteCustomer() {
         dispatch(CustomerSlice.DBAction({
             verb: 'DELETE', record: customer
-        }));
-        window.location.href = homePath + 'index.cshtml?name=PQViewCustomers'
+        }))
+            .then(() => navigate(GetURL(SCUrl.Customers)));
     }
 
     if (cStatus == 'uninitiated' || cStatus == 'loading')

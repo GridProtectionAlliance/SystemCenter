@@ -36,13 +36,16 @@ import LocationPage from './LocationPage';
 import ChannelPage from './ChannelPage';
 import AssetPage from './AssetPage';
 import ConnectionPage from './ConnectionPage';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
-import AdditionalFieldsTable from '../CommonComponents/AdditionalFieldsTable';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
+import AdditionalFieldsTable from '../Common/CommonComponents/AdditionalFieldsTable';
 import MultipleAssetsPage from './MultipleAssetsPage';
 import CustomerAssetGroupPage from './CustomerAssetGroupPage';
 import LineSegmentWindow from '../AssetAttribute/LineSegmentWindow';
 import LocationDrawings from '../Meter/PropertyUI/LocationDrawings';
 import AdditionalFieldsPage from './AdditionalFieldsPage'
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
+
 // Define Step Numbers
 const generalStep: number = 1;
 const locationStep: number = generalStep + 1;
@@ -157,7 +160,7 @@ export default function NewMeterWizard(props: {IsEngineer: boolean}) {
     }, [assetConnections]);
 
     function returnToMeters() {
-        navigate(`${homePath}index.cshtml?name=Meters`);
+        navigate(GetURL(SCUrl.Meters));
     }
 
     function getCurrentStep(): number {
@@ -336,7 +339,8 @@ export default function NewMeterWizard(props: {IsEngineer: boolean}) {
     function openMeterDetails() {
         // Construct the URL with the meterID
         localStorage.setItem('Meter.InfoTab', 'meterInfo');
-        const url = `${homePath}index.cshtml?name=Meter&MeterID=${meterID}`;
+        const params = new URLSearchParams({ MeterID: meterID.toString() });
+        const url = GetURL(SCUrl.Meter, params);
         // Open the new URL in a new tab
         window.open(url, '_blank');
     }

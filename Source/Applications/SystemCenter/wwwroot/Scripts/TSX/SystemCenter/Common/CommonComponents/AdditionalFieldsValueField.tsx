@@ -25,11 +25,11 @@
 
 import * as React from 'react';
 import * as _ from 'lodash';
-import { AssetAttributes } from '../AssetAttribute/Asset';
+import { AssetAttributes } from '../../AssetAttribute/Asset';
 import { SystemCenter } from '@gpa-gemstone/application-typings';
 import { CheckBox, Input, Select } from '@gpa-gemstone/react-forms';
-import { useAppSelector } from '../hooks';
-import { SelectRoles } from '../Store/UserSettings';
+import { useAppSelector } from '../../hooks';
+import { SelectRoles } from '../../Store/UserSettings';
 
 declare var homePath: string;
 

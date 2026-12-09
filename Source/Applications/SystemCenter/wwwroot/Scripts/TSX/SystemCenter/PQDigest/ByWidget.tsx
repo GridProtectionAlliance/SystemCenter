@@ -27,8 +27,8 @@ import { GenericController, Modal, Warning } from '@gpa-gemstone/react-interacti
 import * as React from 'react';
 import { EventWidget } from '../../../../../EventWidgets/TSX/global';
 import { AllWidgets } from '../../../../../EventWidgets/TSX/WidgetWrapper';
-import GenericByPage from '../CommonComponents/GenericByPage';
-import WidgetForm from '../CommonComponents/WidgetForm';
+import GenericByPage from '../Common/CommonComponents/GenericByPage';
+import WidgetForm from '../Common/CommonComponents/WidgetForm';
 import { SystemCenter } from '../global';
 
 declare var homePath: string;

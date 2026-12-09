@@ -25,13 +25,15 @@ import * as React from 'react';
 import { Table, Column } from '@gpa-gemstone/react-table';
 import * as _ from 'lodash';
 import { Application, SystemCenter } from '@gpa-gemstone/application-typings';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
 import { Search, Modal, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { DefaultSearch } from '@gpa-gemstone/common-pages';
 import { ByMeterSlice } from '../Store/Store';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { useNavigate } from "react-router-dom";
 import { Paging } from '@gpa-gemstone/react-table';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -61,10 +63,11 @@ const ByMeter: Application.Types.iByComponent = (props) => {
     }, [cState]);
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Meter&MeterID=${item.row.ID}`);
+        const params = new URLSearchParams({ MeterID: item.row.ID.toString() });
+        navigate(GetURL(SCUrl.Meter, params));
     }
     function goNewMeterWizard() {
-        navigate(`${homePath}index.cshtml?name=NewMeterWizard`);
+        navigate(GetURL(SCUrl.NewMeterWizard));
     }
 
     function getAdditionalFields(setFields) {

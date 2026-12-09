@@ -27,7 +27,10 @@ import { OpenXDA } from '@gpa-gemstone/application-typings';
 import { Table, Column, Paging } from '@gpa-gemstone/react-table';
 import { ServerErrorIcon, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { useNavigate } from "react-router-dom";
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 import moment from 'moment';
+
 declare var homePath: string;
 const PagingID = 'MeterConfigHistPage';
 declare interface MeterConfiguration {
@@ -78,7 +81,7 @@ function MeterConfigurationHistoryWindow(props: { Meter: OpenXDA.Types.Meter }) 
         }).fail(() => setPageState('error'));
     };
     function handleSelect(item: MeterConfiguration) {
-        navigate(`${homePath}index.cshtml?name=ConfigurationHistory&MeterKey=${props.Meter.AssetKey}&MeterConfigurationID=${item.ID}`);
+        navigate(GetURL(SCUrl.ConfigurationHistory, new URLSearchParams({ MeterKey: props.Meter.AssetKey.toString(), MeterConfigurationID: item.ID.toString() })));
     }
 
     return (

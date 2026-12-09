@@ -32,6 +32,8 @@ import { Search } from '@gpa-gemstone/react-interactive';
 import { ToolTip } from '@gpa-gemstone/react-forms';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 declare var homePath: string;
 
@@ -105,7 +107,7 @@ function AssetMeterWindow(props: { Asset: OpenXDA.Types.Asset }): JSX.Element{
     }
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Meter&MeterID=${item.row.ID}`);
+        navigate(GetURL(SCUrl.Meter, new URLSearchParams({ MeterID: item.row.ID.toString() })));
     }
 
     function getEnum(setOptions, field) {

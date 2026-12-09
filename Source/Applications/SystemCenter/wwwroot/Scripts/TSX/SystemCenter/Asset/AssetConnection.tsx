@@ -32,6 +32,8 @@ import { OpenXDA } from '@gpa-gemstone/application-typings';
 import { useAppSelector, useAppDispatch } from '../hooks';
 import { AssetConnectionTypeSlice } from '../Store/Store';
 import { SelectRoles } from '../Store/UserSettings';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 interface AssetConnection {
     AssetRelationShipTypeID: number,
@@ -192,7 +194,7 @@ function AssetConnectionWindow(props: { Name: string, ID: number, TypeID: number
 
 
     function handleSelect(item) {
-        navigate(`${homePath}index.cshtml?name=Asset&AssetID=${item.row.AssetID}`);
+        navigate(GetURL(SCUrl.Asset, new URLSearchParams({ AssetID: item.row.AssetID.toString() })));
     }
 
     function hasPermissions(): boolean {

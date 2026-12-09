@@ -32,7 +32,7 @@ import CapBankAttributes from '../AssetAttribute/CapBank';
 import BusAttributes from '../AssetAttribute/Bus';
 import LineAttributes from '../AssetAttribute/Line';
 import TransformerAttributes from '../AssetAttribute/Transformer';
-import ExternalDBUpdate from '../CommonComponents/ExternalDBUpdate';
+import ExternalDBUpdate from '../Common/CommonComponents/ExternalDBUpdate';
 import CapBankRelayAttributes from '../AssetAttribute/CapBankRelay';
 import { Search, Modal, LoadingIcon, ServerErrorIcon, TabSelector, SearchBar, GenericController } from '@gpa-gemstone/react-interactive';
 import { Paging, Table, Column } from '@gpa-gemstone/react-table';
@@ -42,6 +42,8 @@ import DERAttributes from '../AssetAttribute/DER';
 import GenerationAttributes from '../AssetAttribute/Generation';
 import StationAuxAttributes from '../AssetAttribute/StationAux';
 import StationBatteryAttributes from '../AssetAttribute/StationBattery';
+import { SCUrl } from '../constants';
+import { GetURL } from '../Common/HelperFunctions';
 
 
 
@@ -227,7 +229,7 @@ const ByAsset: Application.Types.iByComponent = (props) => {
 
 
     function handleSelect(ID: number) {
-        navigate(`${homePath}index.cshtml?name=Asset&AssetID=${ID}`);
+        navigate(GetURL(SCUrl.Asset, new URLSearchParams({ AssetID: ID.toString() })));
     }
 
     function getEnum(setOptions, field) {

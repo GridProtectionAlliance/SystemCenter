@@ -20,7 +20,7 @@
 //       Generated original version of source code.
 //
 //******************************************************************************************************
-import {SystemCenter, OpenXDA } from '../global';
+import {SystemCenter, OpenXDA } from '../../global';
 
 export namespace SearchFields {
     export const Customer = [

@@ -32,7 +32,7 @@ import { ToolTip } from '@gpa-gemstone/react-forms';
 import { ConfigurableTable, ConfigurableColumn, Column } from '@gpa-gemstone/react-table';
 import { Plot, Line } from '@gpa-gemstone/react-graph';
 import { ServerErrorIcon, LoadingScreen } from '@gpa-gemstone/react-interactive'
-import Reason from '../CommonComponents/Reason';
+import Reason from '../Common/CommonComponents/Reason';
 import moment from 'moment';
 import { useAppSelector } from '../hooks';
 import { SelectRoles } from '../Store/UserSettings';

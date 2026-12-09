@@ -29,10 +29,10 @@ import { Alert } from '@gpa-gemstone/react-interactive';
 import * as _ from 'lodash';
 import { cloneDeep } from 'lodash';
 import * as React from 'react';
-import { EventWidget } from '../../../../../EventWidgets/TSX/global';
-import { AllWidgets } from '../../../../../EventWidgets/TSX/WidgetWrapper';
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { PQDigestWidgetSlice, SEBrowserWidgetSlice } from '../Store/Store';
+import { EventWidget } from '../../../../../../EventWidgets/TSX/global';
+import { AllWidgets } from '../../../../../../EventWidgets/TSX/WidgetWrapper';
+import { useAppDispatch, useAppSelector } from '../../hooks';
+import { PQDigestWidgetSlice, SEBrowserWidgetSlice } from '../../Store/Store';
 
 interface IProps {
     Widget: EventWidget.IWidgetView,
