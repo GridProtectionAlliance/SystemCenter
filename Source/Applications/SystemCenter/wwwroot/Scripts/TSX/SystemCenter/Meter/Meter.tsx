@@ -52,12 +52,6 @@ type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' 
 
 type AdvancedTab = 'dataRescue' | 'dataMerge' | 'dataDelete';
 
-const Tabs = [
-    { Id: "notes", Label: "Notes" },
-    { Id: "substation", Label: "Substations" },
-    { Id: "assets", Label: "Assets" },
-];
-
 const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
     MainRecordTab: {
         Label: "Info",
@@ -65,8 +59,8 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
         Content: (_, record, setRecord) => <MeterInfoWindow Meter={record} StateSetter={setRecord} />
     },
     RelationTabs: [
-        { Label: "Additional Fields", Id: "additionalFields", Content: (record) => <AdditionalFieldsWindow ID={record.ID} Type='Meter' Tab={"additionalFields"} /> },
         { Label: "Notes", Id: 'notes', Content: (record) => <NoteWindow ID={record.ID} Type='Meter' /> },
+        { Label: "Additional Fields", Id: "additionalFields", Content: (record) => <AdditionalFieldsWindow ID={record.ID} Type='Meter' Tab={"additionalFields"} /> },
         { Label: "Substations", Id: "substation", Content: (record, _a, _b) => <MeterLocationWindow Meter={record} StateSetter={() => {/** */ }} /> },
         { Label: "Assets", Id: "assets", Content: (record) => <MeterAssetWindow Meter={record} /> },
         { Label: "Event Channels", Id: "eventChannels", Content: (record) => <MeterEventChannelWindow Meter={record} IsVisible={true} /> },
@@ -81,19 +75,21 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
 
 interface IProps { Roles: Array<Application.Types.SecurityRoleName>, ID: number, Tab: Tab }
 
-const Meter = ({ Roles, ID }: IProps) => {
+const Meter = ({ Roles, ID, Tab }: IProps) => {
+    const navigate = useNavigate(); 
     const [showAdvanced, setShowAdvanced] = React.useState<boolean>(false);
     const [advancedTab, setAdvancedTab] = React.useState<AdvancedTab | null>();
 
     const cardContentOverride: null | ((record: OpenXDA.Types.Meter) => React.ReactNode) = React.useMemo(() => {
         if (advancedTab == null) return null;
+        const guid = CreateGuid();
         switch (advancedTab) {
             case 'dataDelete':
-                return (record: OpenXDA.Types.Meter) => <DataDeleteWindow Meter={record} key={CreateGuid()} OnDelete={() => { const navigate = useNavigate(); navigate(GetURL(SCUrl.Meters)) }} />
+                return (record: OpenXDA.Types.Meter) => <DataDeleteWindow Meter={record} key={guid} OnDelete={() => { navigate(GetURL(SCUrl.Meters)) }} />
             case 'dataMerge':
-                return (record: OpenXDA.Types.Meter) => <DataMergeWindow Meter={record} key={CreateGuid()} OnMerge={() => { const navigate = useNavigate(); navigate(GetURL(SCUrl.Meters)) }} />
+                return (record: OpenXDA.Types.Meter) => <DataMergeWindow Meter={record} key={guid} OnMerge={() => { navigate(GetURL(SCUrl.Meters)) }} />
             case 'dataRescue':
-                return (record: OpenXDA.Types.Meter) => <DataRescueWindow Meter={record} key={CreateGuid()} />
+                return (record: OpenXDA.Types.Meter) => <DataRescueWindow Meter={record} key={guid} />
         }
     }, [advancedTab])
 
@@ -113,8 +109,10 @@ const Meter = ({ Roles, ID }: IProps) => {
                 HasDeletePermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
                 HasPatchPermission={() => Roles.indexOf('Administrator') > -1 || Roles.indexOf('Engineer') > -1}
                 CardContentOverride={cardContentOverride}
+                OnTabChange={() => setAdvancedTab(null)}
+                InitialTab={Tab}
             >
-            <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)}>Advanced</button>
+                <button className="btn btn-info pull-right mr-2" onClick={() => setShowAdvanced(true)} hidden={Roles.indexOf('Administrator') < 0 && Roles.indexOf('Engineer') < 0}>Advanced</button>
             </GenericRecord>
             <Modal Title={'Advanced Options'} Show={showAdvanced} CallBack={() => setShowAdvanced(false)} ShowCancel={false} ShowConfirm={false} ShowX={true}>
                 <button className="btn btn-info btn-block" onClick={() => { setAdvancedTab('dataRescue'); setShowAdvanced(false); }}>Data Rescue</button>

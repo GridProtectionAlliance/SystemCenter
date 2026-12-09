@@ -95,6 +95,10 @@ interface IProps<T> {
      * Overrides the content of the card, for special "tabs"
      */
     CardContentOverride?: (record: T) => React.ReactNode
+    /**
+     * Call on tab change.
+     */
+    OnTabChange?: (tab: string) => void
 }
 
 interface ITab {
@@ -154,6 +158,7 @@ function GenericRecord<T>({
     InitialTab,
     KeyLabelDictionary,
     CardContentOverride,
+    OnTabChange,
     children
 }: React.PropsWithChildren<IProps<T>>) {
     const navigate = useNavigate();
@@ -249,7 +254,7 @@ function GenericRecord<T>({
 
             <TabSelector
                 CurrentTab={tab}
-                SetTab={(t) => { setOperationResults([]); setAndSaveTab(t); }}
+                SetTab={(t) => { setOperationResults([]); if (OnTabChange != null) OnTabChange(t); setAndSaveTab(t); }}
                 Tabs={[Tabs.MainRecordTab, ...Tabs.RelationTabs]} />
             {card}
             <Warning
