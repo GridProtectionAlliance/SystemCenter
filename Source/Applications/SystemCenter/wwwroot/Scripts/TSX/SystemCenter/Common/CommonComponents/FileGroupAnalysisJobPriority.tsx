@@ -26,33 +26,41 @@ import * as React from 'react';
 const FileGroupAnalysisJobPriority = ({ priority }: { priority: number }) => {
 
     const visual = React.useMemo(() => {
-        if (priority == 3) // High Priority
-            return "badge-light";
-        if (priority == 2) //Normal Priority
-            return "badge-info";
-        if (priority == 1) // Enumeration
-            return "badge-primary";
-        if (priority == 4) // Manual Requeue
-            return "badge-warning";
-        return "badge-warning";
+        return getVisualFromPriority(priority);
     }, [priority]);
 
     const text = React.useMemo(() => {
-        if (priority == 1)
-            return "Enumerator";
-        if (priority == 2)
-            return "Normal";
-        if (priority == 3)
-            return "High";
-        if (priority == 4)
-            return "Requeue";
-
-        return "Unknown";
+        return getTextFromPriority(priority);
     }, [priority]);
 
     return <span className={`badge badge-pill ${visual}`}>
         {text}
     </span>
+}
+
+export const getTextFromPriority = (priority: number) => {
+    if (priority == 1)
+        return "Enumerator";
+    if (priority == 2)
+        return "Normal";
+    if (priority == 3)
+        return "High";
+    if (priority == 4)
+        return "Requeue";
+
+    return "Unknown";
+}
+
+export const getVisualFromPriority = (priority: number) => {
+    if (priority == 3) // High Priority
+        return "badge-light";
+    if (priority == 2) //Normal Priority
+        return "badge-info";
+    if (priority == 1) // Enumeration
+        return "badge-primary";
+    if (priority == 4) // Manual Requeue
+        return "badge-warning";
+    return "badge-warning";
 }
 
 export default FileGroupAnalysisJobPriority;

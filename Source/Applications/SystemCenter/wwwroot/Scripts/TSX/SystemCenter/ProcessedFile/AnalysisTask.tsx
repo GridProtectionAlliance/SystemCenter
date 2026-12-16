@@ -25,6 +25,7 @@ import { Application } from '@gpa-gemstone/application-typings';
 import { OpenXDA as LocalXDA } from '../global';
 import { GenericController, LoadingScreen } from '@gpa-gemstone/react-interactive';
 import { Column, Paging, Table } from '@gpa-gemstone/react-table';
+import FileGroupAnalysisJobPriority from '../Common/CommonComponents/FileGroupAnalysisJobPriority';
 import moment from 'moment';
 import * as React from 'react';
 
@@ -140,7 +141,7 @@ function AnalysisTask(props: IProps) {
             AllowSort={true}
             Field={'TaskPriority'}
             Content={({ item, field }) =>
-                <Priority
+                <FileGroupAnalysisJobPriority
                     priority={item[field] as number}
                 />
             }
@@ -157,36 +158,4 @@ function AnalysisTask(props: IProps) {
     );
 }
 
-const Priority = ({ priority }: { priority: number }) => {
-
-    const visual = React.useMemo(() => {
-        if (priority == 3) // High Priority
-            return "badge-light";
-        if (priority == 2) //Normal Priority
-            return "badge-info";
-        if (priority == 1) // Enumeration
-            return "badge-primary";
-        if (priority == 4) // Manual Requeue
-            return "badge-warning";
-        return "badge-warning";
-    }, [priority]);
-
-    const text = React.useMemo(() => {
-        if (priority == 1)
-            return "Enumeration";
-        if (priority == 2)
-            return "Normal";
-        if (priority == 3)
-            return "High";
-        if (priority == 2)
-            return "Manual";
-
-        return "Unknown";
-    }, [priority]);
-
-    return <span className={`"badge badge-pill ${visual}`}>
-        {text}
-    </span>
-}
-   
 export default AnalysisTask;
