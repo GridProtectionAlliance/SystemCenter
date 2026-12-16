@@ -27,6 +27,7 @@ import { Application } from '@gpa-gemstone/application-typings';
 import { Plot, Line } from '@gpa-gemstone/react-graph'
 import { ErrorBoundary } from '@gpa-gemstone/common-pages'
 import { LoadingIcon } from '@gpa-gemstone/react-interactive'
+import { getTextFromPriority } from '../Common/CommonComponents/FileGroupAnalysisJobPriority'
 
 // keys automatically assigned to what is in XDA a tuple<int, int>
 interface IQueueLengthByPriority {
@@ -134,7 +135,7 @@ const FilesProcessedGraph = (props: IProps) => {
                         >
                             {aggregateProcessedFiles.map((a) =>
                                 <Line
-                                    legend={getPriorityText(a.Priority)}
+                                    legend={getTextFromPriority(a.Priority)}
                                     data={a.Data}
                                     color={getPriorityColor(a.Priority)}
                                     showPoints={true}
@@ -153,20 +154,7 @@ const FilesProcessedGraph = (props: IProps) => {
 }
 
 
-export default FilesProcessedGraph
-
-const getPriorityText = (priority: number ) => {
-    if (priority == 1)
-        return "Enumeration";
-    if (priority == 2)
-        return "Normal";
-    if (priority == 3)
-        return "High";
-    if (priority == 4)
-        return "Manual";
-    return "Unknown";
-}
-
+export default FilesProcessedGraph;
 
 const getPriorityColor = (priority: number) => {
     if (priority == 1) // Enumeration

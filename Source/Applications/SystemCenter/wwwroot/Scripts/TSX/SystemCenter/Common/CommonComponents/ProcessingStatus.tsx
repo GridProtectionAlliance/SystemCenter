@@ -107,7 +107,7 @@ const ProcessingStatus = (props: IStatusProps) => {
     return (
         <>
             <span
-                className={`"badge badge-pill ${visual}`}
+                className={`badge badge-pill ${visual}`}
                 data-tooltip={guid}
                 onMouseEnter={() => setHover(true)}
                 onMouseLeave={() => setHover(false)}
