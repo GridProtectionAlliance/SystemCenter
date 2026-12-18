@@ -28,6 +28,7 @@ import { IUserAccount } from '../Types';
 import * as CryptoJS from 'crypto-js';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
 import { Application } from '@gpa-gemstone/application-typings';
+import { Format } from '../../constants';
 import moment from 'moment';
 
 interface IProps {
@@ -44,6 +45,7 @@ function UserForm(props: IProps) {
 
     const [errors, setErrors] = React.useState<string[]>([]);
     const [valid, setValid] = React.useState<'valid' | 'resolving' | 'invalid' | 'unknown'>("valid")
+    const noExpiration = props.UserAccount.ChangePasswordOn == null;
 
     React.useEffect(() => {
         setUserStatus('loading');
@@ -76,7 +78,7 @@ function UserForm(props: IProps) {
 
         setValid('resolving');
 
-        let serverHandle: JQuery.jqXHR<IUserAccount|null>;
+        let serverHandle: JQuery.jqXHR<IUserAccount | null>;
 
         const timeoutHandle = setTimeout(() => {
             serverHandle = $.ajax({
@@ -106,7 +108,7 @@ function UserForm(props: IProps) {
                     setValid('invalid');
             }).fail((d) => {
                 setValid('unknown');
-            }); 
+            });
         }, 500);
 
         return () => {
@@ -125,9 +127,9 @@ function UserForm(props: IProps) {
             e.push('The User could not be validated by the AD or Azure.')
         if (props.UserAccount.DisplayName !== null && allUsers.findIndex(u => u.DisplayName.toLowerCase() == props.UserAccount.DisplayName.toLowerCase() && u.ID !== props.UserAccount.ID) > -1)
             e.push('Username must be unique.')
-        if (props.UserAccount.ChangePasswordOn == null || moment(props.UserAccount.ChangePasswordOn).isBefore(moment()))
+        if (props.UserAccount.ChangePasswordOn != null && moment(props.UserAccount.ChangePasswordOn).isBefore(moment()))
             e.push('Account Expiration date must be on or after tomorrow.');
-        
+
         setErrors(e);
     }, [props.UserAccount, valid])
 
@@ -147,7 +149,7 @@ function UserForm(props: IProps) {
         else if (field === 'Email')
             return user.Email == null || user.Email.length <= 200;
         else if (field === 'ChangePasswordOn')
-            return props.UserAccount.ChangePasswordOn != null && !moment(user.ChangePasswordOn).isBefore(moment())
+            return user.ChangePasswordOn == null || !moment(user.ChangePasswordOn).isBefore(moment());
         return false;
     }
 
@@ -168,7 +170,7 @@ function UserForm(props: IProps) {
                             <span id="accountValid" hidden={valid !== 'valid'}><ReactIcons.CheckMark Color="var(--success)" Size={15} /> &nbsp;<em className="small">Resolved account name.</em></span>
                             <span id="accountInvalid" hidden={valid !== 'invalid'}><ReactIcons.CrossMark Color="var(--danger)" Size={15} /> &nbsp;<em className="small">Cannot resolve account name.</em></span>
                             <span id="accountUnknown" hidden={valid !== 'unknown'}><ReactIcons.CrossMark Color="var(--danger)" Size={15} /> &nbsp;<em className="small">Valid account name is not a User, or Active Directory access is limited.</em></span>
-                        </div>                     
+                        </div>
                         <div className="card">
                             <div className="card-header">
                                 <div className="row">
@@ -177,12 +179,12 @@ function UserForm(props: IProps) {
                                             <label className="form-check-label"><input disabled={props.Edit}
                                                 className='form-check-input' type='radio'
                                                 checked={props.UserAccount.UseADAuthentication} onChange={(e) => {
-                                                props.Setter({
-                                                    ...props.UserAccount,
-                                                    Type: e.target.checked ? 'Azure' : 'Database',
-                                                    UseADAuthentication: e.target.checked
-                                                })
-                                            }} />Active Directory or Azure User</label>
+                                                    props.Setter({
+                                                        ...props.UserAccount,
+                                                        Type: e.target.checked ? 'Azure' : 'Database',
+                                                        UseADAuthentication: e.target.checked
+                                                    })
+                                                }} />Active Directory or Azure User</label>
                                         </div>
                                     </div>
                                     <div className="col">
@@ -190,12 +192,12 @@ function UserForm(props: IProps) {
                                             <label className="form-check-label"><input disabled={props.Edit}
                                                 className='form-check-input' type='radio' checked={!props.UserAccount.UseADAuthentication}
                                                 onChange={(e) => {
-                                                props.Setter({
-                                                    ...props.UserAccount,
-                                                    Type: e.target.checked ? 'Database' : 'Azure',
-                                                    UseADAuthentication: !e.target.checked
-                                                })
-                                            }} />Database User</label>
+                                                    props.Setter({
+                                                        ...props.UserAccount,
+                                                        Type: e.target.checked ? 'Database' : 'Azure',
+                                                        UseADAuthentication: !e.target.checked
+                                                    })
+                                                }} />Database User</label>
                                         </div>
                                     </div>
                                 </div>
@@ -206,7 +208,7 @@ function UserForm(props: IProps) {
                                         {props.UserAccount.Type == 'Database' ?
                                             <PasswordField UserAccount={props.UserAccount} SetUserAccount={props.Setter}
                                                 Valid={(u) => validUserAccountField(u, 'Password')} />
-                                        : null}
+                                            : null}
                                         <Input<IUserAccount> Record={props.UserAccount} Field={'FirstName'} Label='First Name'
                                             Feedback={'First Name must be less than 200 characters.'}
                                             Valid={field => validUserAccountField(props.UserAccount, field)} Setter={props.Setter} />
@@ -223,11 +225,32 @@ function UserForm(props: IProps) {
                                             Valid={field => validUserAccountField(props.UserAccount, field)} Setter={props.Setter} />
 
                                         {props.UserAccount.Type == 'Database' ?
-                                            <DatePicker<IUserAccount> Record={props.UserAccount}
-                                                Field={'ChangePasswordOn'} Label='Account Expiration' MinDate={moment().add(1, 'day')}
-                                                Feedback={'Account Expiration is required.'}
-                                                Setter={props.Setter} Valid={field => validUserAccountField(props.UserAccount, field)} 
-                                            />
+                                            <>
+                                                <DatePicker<IUserAccount> Record={props.UserAccount}
+                                                    Field={'ChangePasswordOn'} Label='Account Expiration' MinDate={moment().add(1, 'day')}
+                                                    Feedback={'Account Expiration must be set to a future date.'}
+                                                    Setter={props.Setter} Valid={field => validUserAccountField(props.UserAccount, field)}
+                                                    Disabled={noExpiration} AllowEmpty={noExpiration}
+                                                />
+
+                                                <div className="form-check" style={{ margin: 10 }}>
+                                                    <input
+                                                        className={"form-check-input"}
+                                                        type="checkbox"
+                                                        id={"noExpirationCheck"}
+                                                        onChange={(evt) => {
+                                                            if (evt.target.checked) {
+                                                                props.Setter({ ...props.UserAccount, ChangePasswordOn: null });
+                                                            }
+                                                            else {
+                                                                props.Setter({ ...props.UserAccount, ChangePasswordOn: moment.utc().add(1, 'year').format(Format.Date) });
+                                                            }
+                                                        }}
+                                                        checked={noExpiration}
+                                                    />
+                                                    <label className="form-check-label" htmlFor={"noExpirationCheck"}>No Expiration</label>
+                                                </div>
+                                            </>
                                             : null}
                                     </div>
                                 </div>
@@ -236,12 +259,12 @@ function UserForm(props: IProps) {
                                         <CheckBox<IUserAccount> Record={props.UserAccount} Label='Locked Out' Field='LockedOut' Setter={props.Setter} />
                                         <CheckBox<IUserAccount> Record={props.UserAccount} Field='Approved' Setter={props.Setter} />
                                     </div>
-                                    <div className="col-lg-6">
+                                    <div className="col" style={{ margin: 10 }}>
                                         <CheckBox<IUserAccount> Record={props.UserAccount} Label='Phone Confirmed' Field='PhoneConfirmed' Setter={props.Setter} />
                                         <CheckBox<IUserAccount> Record={props.UserAccount} Label='Email Confirmed' Field='EmailConfirmed' Setter={props.Setter} />
                                     </div>
                                 </div>
-                            </div>                            
+                            </div>
                         </div>
 
                     </div>

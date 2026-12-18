@@ -31,7 +31,7 @@ import { useNavigate } from "react-router-dom";
 import { IUserAccount } from '../Types';
 import moment from 'moment';
 import AppStatus from '../../Common/CommonComponents/AppStatus';
-import { SCUrl } from '../../constants';
+import { SCUrl, Format } from '../../constants';
 import { GetURL } from '../../Common/HelperFunctions';
 
 const defaultSearchcols: Search.IField<Application.Types.iUserAccount>[] = [
@@ -51,7 +51,7 @@ const newAcct: IUserAccount = {
     Approved: true,
     ID: '00000000-0000-0000-0000-000000000000',
     EmailConfirmed: false,
-    ChangePasswordOn: moment().add(1, 'year').format('YYYY-MM-DD'),
+    ChangePasswordOn: moment().add(1, 'year').format(Format.Date),
     Email: '',
     Name: '',
     Password: '',
