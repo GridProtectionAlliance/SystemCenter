@@ -21,6 +21,9 @@
 //
 //******************************************************************************************************
 
+export namespace Format {
+    export const Date = "YYYY-MM-DD" 
+}
 
 export namespace SCUrl {
 

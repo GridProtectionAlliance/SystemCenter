@@ -27,7 +27,8 @@ import * as _ from 'lodash';
 import { IUserAccount } from '../Types';
 import * as CryptoJS from 'crypto-js';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
-import { Application, OpenXDA } from '@gpa-gemstone/application-typings';
+import { Application } from '@gpa-gemstone/application-typings';
+import { Format } from '../../constants';
 import moment from 'moment';
 
 interface IProps {
@@ -242,7 +243,7 @@ function UserForm(props: IProps) {
                                                                 props.Setter({ ...props.UserAccount, ChangePasswordOn: null });
                                                             }
                                                             else {
-                                                                props.Setter({ ...props.UserAccount, ChangePasswordOn: moment.utc().add(1, 'year').format(OpenXDA.Consts.DateTimeFormat) });
+                                                                props.Setter({ ...props.UserAccount, ChangePasswordOn: moment.utc().add(1, 'year').format(Format.Date) });
                                                             }
                                                         }}
                                                         checked={noExpiration}
