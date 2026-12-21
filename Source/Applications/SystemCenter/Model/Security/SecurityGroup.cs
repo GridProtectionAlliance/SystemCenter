@@ -69,7 +69,31 @@ namespace SystemCenter.Model.Security
         /// <summary>
         /// Gets Graph client.
         /// </summary>
-        public GraphServiceClient GraphClient => m_graphClient ??= AzureADSettings.GetGraphClient();
+        public GraphServiceClient GraphClient
+        {
+            get
+            {
+                if (m_graphClient != null)
+                    return m_graphClient;
+
+                try
+                {
+                    var settings = AzureADSettings;
+                    if (settings == null)
+                        return null;
+
+                    m_graphClient = settings.GetGraphClient();
+                }
+                catch (Exception)
+                {
+                    // If Graph client creation fails due to misconfiguration, return null.
+                    // Avoid throwing here so UI/page remains functional.
+                    m_graphClient = null;
+                }
+
+                return m_graphClient;
+            }
+        }
 
         [HttpGet]
         [Route("Roles/{groupID}")]
@@ -295,9 +319,9 @@ namespace SystemCenter.Model.Security
 
             DataTable dataTable = GetSearchTable(postData);
 
-            if (!IsInDatabase(orderBy))
+            if (!IsInDatabase(postData.OrderBy))
             {
-                dataTable.DefaultView.Sort = orderBy + (postData.Ascending ? " ASC" : " DESC");
+                dataTable.DefaultView.Sort = postData.OrderBy + (postData.Ascending ? " ASC" : " DESC");
                 dataTable = dataTable.DefaultView.ToTable();
             }
 

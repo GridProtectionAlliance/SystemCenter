@@ -279,7 +279,7 @@ namespace SystemCenter.Model.Security
 
             DataTable dataTable = GetSearchTable(postData);
 
-            if (!IsInDatabase(postData.OrderBy))
+            if (!IsInDatabase(postData.OrderBy) && !string.Equals(postData.OrderBy, "AccountName", StringComparison.OrdinalIgnoreCase))
             {
                 dataTable.DefaultView.Sort = postData.OrderBy + (postData.Ascending ? " ASC" : " DESC");
                 dataTable = dataTable.DefaultView.ToTable();
