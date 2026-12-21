@@ -60,6 +60,7 @@ namespace SystemCenter.Model.Security
     {
         private AzureADSettings m_azureADSettings;
         private GraphServiceClient m_graphClient;
+        private bool m_graphClientInitialized;
 
         // <summary>
         /// Gets Azure AD settings.
@@ -69,7 +70,33 @@ namespace SystemCenter.Model.Security
         /// <summary>
         /// Gets Graph client.
         /// </summary>
-        public GraphServiceClient GraphClient => m_graphClient ??= AzureADSettings.GetGraphClient();
+        public GraphServiceClient GraphClient
+        {
+            get
+            {
+                // Only attempt initialization once per controller instance (i.e. per request) so an
+                // Azure misconfiguration doesn't repeat the settings load and client creation for every row.
+                if (m_graphClientInitialized)
+                    return m_graphClient;
+
+                m_graphClientInitialized = true;
+
+                try
+                {
+                    var settings = AzureADSettings;
+                    if (settings != null)
+                        m_graphClient = settings.GetGraphClient();
+                }
+                catch (Exception)
+                {
+                    // If Graph client creation fails due to misconfiguration, return null.
+                    // Avoid throwing here so UI/page remains functional.
+                    m_graphClient = null;
+                }
+
+                return m_graphClient;
+            }
+        }
 
         [HttpGet]
         [Route("Roles/{groupID}")]
@@ -295,9 +322,9 @@ namespace SystemCenter.Model.Security
 
             DataTable dataTable = GetSearchTable(postData);
 
-            if (!IsInDatabase(orderBy))
+            if (!IsInDatabase(postData.OrderBy))
             {
-                dataTable.DefaultView.Sort = orderBy + (postData.Ascending ? " ASC" : " DESC");
+                dataTable.DefaultView.Sort = postData.OrderBy + (postData.Ascending ? " ASC" : " DESC");
                 dataTable = dataTable.DefaultView.ToTable();
             }
 
