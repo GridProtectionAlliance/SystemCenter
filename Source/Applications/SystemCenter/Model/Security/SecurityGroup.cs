@@ -60,6 +60,7 @@ namespace SystemCenter.Model.Security
     {
         private AzureADSettings m_azureADSettings;
         private GraphServiceClient m_graphClient;
+        private bool m_graphClientInitialized;
 
         // <summary>
         /// Gets Azure AD settings.
@@ -73,16 +74,18 @@ namespace SystemCenter.Model.Security
         {
             get
             {
-                if (m_graphClient != null)
+                // Only attempt initialization once per controller instance (i.e. per request) so an
+                // Azure misconfiguration doesn't repeat the settings load and client creation for every row.
+                if (m_graphClientInitialized)
                     return m_graphClient;
+
+                m_graphClientInitialized = true;
 
                 try
                 {
                     var settings = AzureADSettings;
-                    if (settings == null)
-                        return null;
-
-                    m_graphClient = settings.GetGraphClient();
+                    if (settings != null)
+                        m_graphClient = settings.GetGraphClient();
                 }
                 catch (Exception)
                 {
