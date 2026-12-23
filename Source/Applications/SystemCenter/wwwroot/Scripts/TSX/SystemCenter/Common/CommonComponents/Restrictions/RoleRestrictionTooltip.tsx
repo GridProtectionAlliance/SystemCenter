@@ -43,6 +43,8 @@ const RoleRestrictionTooltip: React.FunctionComponent<IProps> = (props) => {
         props.SetMeetsRequirements(inRoles);
     }, [inRoles]);
 
+    if (inRoles) return null;
+
     return (
         <ToolTip Show={props.Show} Position={'bottom'} Target={props.Target}>
             {`${props.FeatureName} is unavailable for your role(s).`}
