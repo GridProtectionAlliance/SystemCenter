@@ -24,7 +24,7 @@
 import * as React from 'react';
 import { Application } from '@gpa-gemstone/application-typings';
 import { GenericController, Search, LoadingScreen, ServerErrorIcon, Warning, Modal } from '@gpa-gemstone/react-interactive';
-import { Table, Column, Paging } from '@gpa-gemstone/react-table';
+import { Table, Column, Paging, ConfigurableColumn, ConfigurableTable } from '@gpa-gemstone/react-table';
 import { usePagedSearch } from '../../hooks';
 import { SystemCenter as SC } from '../../global';
 import { ReactIcons } from '@gpa-gemstone/gpa-symbols';
@@ -126,6 +126,15 @@ interface IProps<T> {
      * Callback to trigger refreshes in the parent component when data is deleted or patched.
      */
     OnRefreshData?: () => void
+    /**
+     * If provided, makes the relation table configurable, allowing users to select which columns are displayed. */
+    ConfigurableTableKey?: string
+    /**
+     * Determines whether or not a column is default on a configurable table. 
+     * If ConfigurableTableKey is provided, but not this, then no columns will appear by default.
+     * If ConfigurableTableKey is not provided, this prop will be ignored.
+     */
+    IsColumnDefault?: (key: keyof T) => boolean
 }
 
 /**
@@ -159,7 +168,9 @@ function GenericRelation<T>({
     OperationResults,
     SetOperationResults,
     AddStatus,
-    OnRefreshData
+    OnRefreshData,
+    IsColumnDefault,
+    ConfigurableTableKey
 }: IProps<T>) {
     const [ascending, setAscending] = React.useState<boolean>(Controller.Ascending);
     const [sortField, setSortField] = React.useState<keyof T>(DefaultSort ?? Controller.DefaultSort);
@@ -184,6 +195,128 @@ function GenericRelation<T>({
         else return datum.item[datum.field] ?? <></>
     }, []);
 
+    const getColumn = React.useCallback((col: SC.IByCol<T>) => {
+        const isDefault = IsColumnDefault != null ? IsColumnDefault(col.Field) : false;
+        const column = (
+            <Column<T>
+                Key={col.Field.toString()}
+                AllowSort={col.AllowSort}
+                Field={col.Field}
+                HeaderStyle={{ width: col?.Width ?? 'auto' }}
+                RowStyle={{ width: col?.Width ?? 'auto' }}
+                Content={datum => getContent(datum, col)}
+            >
+                {col.Label}
+            </Column>
+        )
+        if (ConfigurableTableKey == null) return column;
+        return (
+            <ConfigurableColumn
+                Default={isDefault}
+                Key={col.Field.toString()}
+                Label={col.Label}
+            >
+                {column}
+            </ConfigurableColumn>
+        )
+    }, [IsColumnDefault, getContent, ConfigurableTableKey]);
+
+    const relationTable = React.useMemo(() => {
+        const columns = [
+             ...Columns.map(col => getColumn(col)),
+            DeleteColumn ?? false ? <Column<T>
+                Key={'Delete'}
+                AllowSort={false}
+                HeaderStyle={{ width: '10%' }}
+                RowStyle={{ width: '10%' }}
+                Content={({ item }) => (
+                    (IsEditable != null ? IsEditable(item) : true) ?
+                        <button
+                            className={"btn btn-delete" + (IsEditable(item) ? '' : ' disabled') + (HasPermissions() ? '' : ' disabled')}
+                            onClick={(e) => {
+                                if (HasPermissions()) {
+                                    e.preventDefault();
+                                    if (IsEditable(item)) {
+                                        setSelectedRecord(item);
+                                        setShowDelete(true);
+                                    }
+                                }
+                            }}>
+                            <span>
+                                {
+                                    (selectedRecord != null ? selectedRecord[PrimaryKey] : -1) === item[PrimaryKey] && deleteStatus === 'loading' ? <ReactIcons.SpiningIcon Size={20} /> : <ReactIcons.TrashCan Color="var(--danger)" Size={20} />
+                                }
+                            </span>
+                        </button> : null)
+                }
+            > <p></p>
+            </Column> : null,
+            EditForm != null ? <Column<T>
+                Key={'Edit'}
+                AllowSort={false}
+                HeaderStyle={{ width: '10%' }}
+                RowStyle={{ width: '10%' }}
+                Content={({ item }) => (IsEditable(item) ?
+                    <button
+                        className={"btn btn-edit" + (IsEditable(item) ? '' : ' disabled') + (HasPermissions() ? '' : ' disabled')}
+                        onClick={(e) => {
+                            if (HasPermissions()) {
+                                e.preventDefault();
+                                if (IsEditable(item)) {
+                                    setSelectedRecord(item);
+                                    setShowEdit(true);
+                                }
+                            }
+                        }}>
+                        <span>
+                            {
+                                (selectedRecord != null ? selectedRecord[PrimaryKey] : -1) === item[PrimaryKey] && patchStatus === 'loading' ? <ReactIcons.SpiningIcon Size={20} /> : <ReactIcons.Pencil Color="var(--warning)" Size={20} />
+                            }
+                        </span>
+                    </button> : null)
+                }
+            > <p></p>
+            </Column> : null
+        ]
+        const tableProps = {
+            TableClass: "table table-hover",
+            Data: pagedData,
+            SortKey: sortField.toString(),
+            Ascending: ascending,
+            OnSort: (d) => {
+                if (d.colKey == 'Edit' || d.colKey == 'Delete') return;
+                if (d.colKey === sortField)
+                    setAscending(!ascending);
+                else {
+                    setAscending(true);
+                    setSortField(d.colField);
+                }
+            },
+            TheadStyle: { fontSize: 'smaller' },
+            RowStyle: { fontSize: 'smaller' },
+            Selected: (item) => false,
+            KeySelector: (item) => item[PrimaryKey] as string | number
+        }
+        const table = (
+            <Table<T>
+                {...tableProps}
+            >
+                {...columns}
+            </Table>
+        )
+        if (ConfigurableTableKey != null) {
+            return (
+                <ConfigurableTable<T>
+                    {...tableProps}
+                    LocalStorageKey={ConfigurableTableKey}
+                >
+                    {columns}
+                </ConfigurableTable>
+            )
+        }
+        return table;
+    }, [ConfigurableTableKey, getColumn, pagedData, ascending, sortField, selectedRecord, deleteStatus, patchStatus, EditForm, DeleteColumn, Columns, HasPermissions, IsEditable, PrimaryKey])
+
     React.useEffect(() => {
         if (SetSearchResults != null) SetSearchResults(pagedData);
     }, [pagedData, SetSearchResults])
@@ -205,94 +338,9 @@ function GenericRelation<T>({
     } else {
         cardBody =
             <>
-            <AlertDisplay OperationResults={OperationResults} SetOperationResults={SetOperationResults}/>
+                <AlertDisplay OperationResults={OperationResults} SetOperationResults={SetOperationResults} />
                 <div className="row d-flex flex-column" style={{ flex: 1, overflow: 'hidden' }}>
-                    <Table<T>
-                        TableClass="table table-hover"
-                        Data={pagedData}
-                        SortKey={sortField.toString()}
-                        Ascending={ascending}
-                        OnSort={(d) => {
-                            if (d.colKey == 'Edit' || d.colKey == 'Delete') return;
-                            if (d.colKey === sortField)
-                                setAscending(!ascending);
-                            else {
-                                setAscending(true);
-                                setSortField(d.colField);
-                            }
-                        }}
-                        TheadStyle={{ fontSize: 'smaller' }}
-                        RowStyle={{ fontSize: 'smaller' }}
-                        Selected={(item) => false}
-                        KeySelector={(item) => item[PrimaryKey] as string | number}
-                    >
-                        {
-                            ...Columns.map(col => (
-                                <Column<T>
-                                    Key={col.Field.toString()}
-                                    AllowSort={col.AllowSort}
-                                    Field={col.Field}
-                                    HeaderStyle={{ width: col?.Width ?? 'auto' }}
-                                    RowStyle={{ width: col?.Width ?? 'auto' }}
-                                    Content={datum => getContent(datum, col)}
-                                >{col.Label}
-                                </Column>
-                            ))
-                        }
-                        {DeleteColumn ?? false ? <Column<T>
-                            Key={'Delete'}
-                            AllowSort={false}
-                            HeaderStyle={{ width: '10%' }}
-                            RowStyle={{ width: '10%' }}
-                            Content={({ item }) => (
-                                (IsEditable != null ? IsEditable(item) : true) ?
-                                    <button
-                                        className={"btn btn-delete" + (IsEditable(item) ? '' : ' disabled') + (HasPermissions() ? '' : ' disabled')}
-                                        onClick={(e) => {
-                                            if (HasPermissions()) {
-                                                e.preventDefault();
-                                                if (IsEditable(item)) {
-                                                    setSelectedRecord(item);
-                                                    setShowDelete(true);
-                                                }
-                                            }
-                                        }}>
-                                        <span>
-                                            {
-                                                (selectedRecord != null ? selectedRecord[PrimaryKey] : -1) === item[PrimaryKey] && deleteStatus === 'loading' ? <ReactIcons.SpiningIcon Size={20} /> : <ReactIcons.TrashCan Color="var(--danger)" Size={20} />
-                                            }
-                                        </span>
-                                    </button> : null)
-                            }
-                        > <p></p>
-                        </Column> : null}
-                        {EditForm != null ? <Column<T>
-                            Key={'Edit'}
-                            AllowSort={false}
-                            HeaderStyle={{ width: '10%' }}
-                            RowStyle={{ width: '10%' }}
-                            Content={({ item }) => (IsEditable(item) ?
-                                <button
-                                    className={"btn btn-edit" + (IsEditable(item) ? '' : ' disabled') + (HasPermissions() ? '' : ' disabled')}
-                                    onClick={(e) => {
-                                        if (HasPermissions()) {
-                                            e.preventDefault();
-                                            if (IsEditable(item)) {
-                                                setSelectedRecord(item);
-                                                setShowEdit(true);
-                                            }
-                                        }
-                                    }}>
-                                    <span>
-                                        {
-                                           (selectedRecord != null ? selectedRecord[PrimaryKey] : -1) === item[PrimaryKey] && patchStatus === 'loading' ? <ReactIcons.SpiningIcon Size={20} /> : <ReactIcons.Pencil Color="var(--warning)" Size={20} />
-                                        }
-                                    </span>
-                                </button> : null)
-                            }
-                        > <p></p>
-                        </Column> : null}
-                    </Table>
+                    {relationTable}
                 </div>
                 <div className="row">
                     <div className="col">
@@ -341,7 +389,7 @@ function GenericRelation<T>({
                                         AddNew();
                                     }
                                 }}>
-                               {AddStatus === 'loading' ? <ReactIcons.SpiningIcon/> : `Add ${RecordType}`}
+                                {AddStatus === 'loading' ? <ReactIcons.SpiningIcon /> : `Add ${RecordType}`}
                             </button>
                         </div>
                         <ToolTip Show={hover == 'submit' && !HasPermissions()} Position={'top'} Target={"AddRecord"}>

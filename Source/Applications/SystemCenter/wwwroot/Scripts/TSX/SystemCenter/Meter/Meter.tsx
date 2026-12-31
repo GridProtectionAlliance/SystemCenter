@@ -47,6 +47,7 @@ import { Modal } from '@gpa-gemstone/react-interactive';
 import MeterAssetWindow from '../Meter/MeterAsset';
 import NoteWindow from '../Common/CommonComponents/NoteWindow';
 import MeterLocationWindow from '../Meter/MeterLocation';
+import AssetRelation from '../Asset/AssetRelation'; 
 
 type Tab = 'notes' | 'meterInfo' | 'additionalFields' | 'substation' | 'assets' | 'eventChannels' | 'trendChannels' | 'channelScaling' | 'configurationHistory' | 'extDB' | 'maintenance' | 'dataRescue' | 'dataMerge' | 'dataDelete' | 'assetGroups' | 'customers';
 
@@ -62,7 +63,7 @@ const MeterTabs: IRecordTabs<OpenXDA.Types.Meter> = {
         { Label: "Notes", Id: 'notes', Content: (record) => <NoteWindow ID={record.ID} Type='Meter' /> },
         { Label: "Additional Fields", Id: "additionalFields", Content: (record) => <AdditionalFieldsWindow ID={record.ID} Type='Meter' Tab={"additionalFields"} /> },
         { Label: "Substations", Id: "substation", Content: (record, _a, _b) => <MeterLocationWindow Meter={record} StateSetter={() => {/** */ }} /> },
-        { Label: "Assets", Id: "assets", Content: (record) => <MeterAssetWindow Meter={record} /> },
+        { Label: "Assets", Id: "assets", Content: (record, opRes, setOpRes) => <AssetRelation Record={record} OperationResults={opRes} SetOperationResults={setOpRes} ParentType={'Meter'} /> },
         { Label: "Event Channels", Id: "eventChannels", Content: (record) => <MeterEventChannelWindow Meter={record} IsVisible={true} /> },
         { Label: "Trend Channels", Id: "trendChannels", Content: (record) => <MeterTrendChannelWindow Meter={record} IsVisible={true} /> },
         { Label: "Channel Scaling", Id: "channelScaling", Content: (record) => <ChannelScalingWindow Meter={record} IsVisible={true} /> },
