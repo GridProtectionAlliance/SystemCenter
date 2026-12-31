@@ -23,105 +23,10 @@
 
 import * as React from 'react';
 import { OpenXDA } from '@gpa-gemstone/application-typings'; 
-import { GenericController, Search } from '@gpa-gemstone/react-interactive'; 
+import { GenericController } from '@gpa-gemstone/react-interactive'; 
 import { OperationResult } from '../Common/CommonComponents/ResultAlert';
 import GenericRelation from '../Common/CommonComponents/GenericRelation';
 import { SystemCenter as SC } from '../global'
-
-
-/**
- *  <ConfigurableColumn Key={'AssetName'} Label={'AssetName'} Default={true}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'AssetName'}
-                                    AllowSort={true}
-                                    Field={'AssetName'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                    > Name
-                                </Column>
-                            </ConfigurableColumn>
-                            <ConfigurableColumn Key={'AssetKey'} Label={'AssetKey'} Default={true}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'AssetKey'}
-                                    AllowSort={true}
-                                    Field={'AssetKey'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                > Key
-                                </Column>
-                            </ConfigurableColumn>
-                            <ConfigurableColumn Key={'VoltageKV'} Label={'VoltageKV'} Default={true}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'VoltageKV'}
-                                    AllowSort={true}
-                                    Field={'VoltageKV'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                > Voltage (kV)
-                                </Column>
-                            </ConfigurableColumn>
-                            <ConfigurableColumn Key={'AssetType'} Label={'AssetType'} Default={true}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'AssetType'}
-                                    AllowSort={true}
-                                    Field={'AssetType'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                > Type
-                                </Column>
-                            </ConfigurableColumn>
-                            <ConfigurableColumn Key={'FaultDetectionLogic'} Label={'FaultDetectionLogic'} Default={false}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'FaultDetectionLogic'}
-                                    AllowSort={true}
-                                    Field={'FaultDetectionLogic'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                > Fault Detection Logic
-                                </Column>
-                            </ConfigurableColumn>
-                            <ConfigurableColumn Key={'Designation'} Label={'Designation'} Default={false}>
-                                <Column<OpenXDA.Types.MeterAsset>
-                                    Key={'Designation'}
-                                    AllowSort={true}
-                                    Field={'Designation'}
-                                    HeaderStyle={{ width: 'auto' }}
-                                    RowStyle={{ width: 'auto' }}
-                                > Designation
-                                </Column>
-                            </ConfigurableColumn>
-                            <Column<OpenXDA.Types.MeterAsset>
-                                Key={'EditDelete'}
-                                AllowSort={false}
-                                HeaderStyle={{ width: 'auto', paddingLeft: 0, paddingRight: 5 }}
-                                RowStyle={{ width: 'auto', paddingLeft: 0, paddingRight: 5 }}
-                                Content={({ item }) => <>
-                                    <button className={"btn btn-sm" + (hasPermissions() ? '' : ' disabled')}
-                                        onClick={(e) => {
-                                            if (hasPermissions()) {
-                                                e.preventDefault();
-                                                e.stopPropagation();
-                                                setActiveAsset(item.ID, item.AssetType);
-                                                setShoweditNew(true);
-                                            }
-                                        }}><span><ReactIcons.Pencil Color="var(--warning)" Size={20} /></span></button>
-                                    <button className={"btn btn-sm" + (hasPermissions() ? '' : ' disabled')}
-                                        onClick={(e) => {
-                                            if (hasPermissions()) {
-                                                e.preventDefault();
-                                                e.stopPropagation();
-                                                setActiveAsset(item.ID, item.AssetType);
-                                                setShowDeleteWarning(true);
-                                            }
-                                        }}><span><ReactIcons.TrashCan Color="var(--danger)" Size={20} /></span></button>
-                                </>}
-                            > <p></p>
-                            </Column>
- * 
- * 
- */
-
-
 
 
 type AssetRelationRecordType = OpenXDA.Types.Meter
@@ -140,6 +45,12 @@ interface IProps {
 interface IAssetRelation {
     AssetName: string
     ID: number
+    AssetType: string
+    AssetKey: string
+    Description: string
+    VoltageKV: number
+    Designation: string
+    FaultDetectionLogic: string
 }
 
 interface AssetRelationBaseProps<R extends IAssetRelation> {
@@ -166,14 +77,18 @@ const MeterAssetController = new GenericController<MeterAsset>(`${homePath}api/O
 
 function AssetRelationBase<R extends IAssetRelation>(props: IProps & AssetRelationBaseProps<R>) {
 
-
     const RelationColumns: SC.IByCol<R>[] = [
-        { Field: "AssetName", Label: "Asset Name", Type: "string"}
+        { Field: "AssetName", Label: "Asset Name", Type: "string" },
+        { Field: "AssetKey", Label: "Asset Key", Type: "string" }, 
+        { Field: "VoltageKV", Label: "Voltage (kV)", Type: "number" }, 
+        { Field: "AssetType", Label: "Asset Type", Type: "string" },  
+        { Field: "FaultDetectionLogic", Label: "Fault Detection Logic", Type: "string" },
+        { Field: "Designation", Label: "Designation", Type: "string" }, 
     ]
 
     return (
         <GenericRelation<R>
-            RecordType={"Assets"}
+            RecordType={"Asset"}
             Controller={props.Controller}
             DefaultSort={props.Controller.DefaultSort}
             ParentID={props.Record.ID}
@@ -187,7 +102,7 @@ function AssetRelationBase<R extends IAssetRelation>(props: IProps & AssetRelati
             PrimaryKey={'ID'}
             AddStatus={'idle'}
             ConfigurableTableKey={`MeterAssetRelation`}
-            IsColumnDefault={(field) => field === 'AssetName' }
+            IsColumnDefault={(field) => (field === 'AssetName' || field === 'AssetKey' || field === 'VoltageKV' || field === "AssetType") }
         />
     )
 }
